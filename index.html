@@ -123,7 +123,7 @@
       transform: translateY(2.5px);
     }
 
-    /* ================= GURGLE-WORTMARKE ================= */
+    /* ================= GURGLE-WORTMARKE (NORMALES "e") ================= */
     .brand-wordmark {
       display: inline-flex;
       align-items: baseline;
@@ -139,12 +139,6 @@
     .brand-wordmark span:nth-child(6) { color: #ea4335; }
     .brand-wordmark span:nth-child(3) { color: #fbbc05; }
     .brand-wordmark span:nth-child(5) { color: #34a853; }
-
-    .brand-wordmark span:nth-child(6) {
-      display: inline-block;
-      transform: rotate(-14deg) translateY(-1px);
-      margin-left: 1px;
-    }
 
     .main-logo {
       margin: 0 0 28px;
@@ -467,17 +461,17 @@
       margin-bottom: 16px;
     }
 
-    /* Gemini "Übersicht mit KI"-Karte mit blauer Markierungs- & Lade-Animation */
+    /* Google AI Overview / Gemini Zusammenfassung */
     #ai-overview {
       position: relative;
       overflow: hidden;
       width: 100%;
       margin-bottom: 28px;
       padding: 20px 22px;
-      background: linear-gradient(155deg, #f4f8ff 0%, #f7f4ff 55%, #f0f6ff 100%);
+      background: linear-gradient(155deg, #f3f7ff 0%, #f6f4ff 55%, #eef5ff 100%);
       border: 1px solid #d3e3fd;
       border-radius: 20px;
-      box-shadow: 0 6px 24px rgba(66, 133, 244, 0.09);
+      box-shadow: 0 6px 24px rgba(66, 133, 244, 0.08);
       opacity: 0;
       transform: translateY(10px);
     }
@@ -489,13 +483,13 @@
       left: 0;
       right: 0;
       height: 3.5px;
-      background: linear-gradient(90deg, #4285f4, #669df6, #9b72cb, #4285f4);
+      background: linear-gradient(90deg, #4285f4, #669df6, #9b72cb, #34a853, #4285f4);
       background-size: 220% 100%;
-      animation: top-bar-flow 2.1s linear infinite;
+      animation: top-bar-flow 2s linear infinite;
     }
 
     #ai-overview.done::before {
-      opacity: 0.45;
+      opacity: 0.4;
       animation-duration: 6s;
     }
 
@@ -572,7 +566,7 @@
       font-weight: 500;
     }
 
-    /* Blaue Lade-Linien während "Wird generiert …" */
+    /* Blaue Lade-Linien während des Generierens */
     .loading-container {
       display: flex;
       flex-direction: column;
@@ -589,7 +583,7 @@
     .blue-line {
       height: 12px;
       border-radius: 6px;
-      background: linear-gradient(90deg, rgba(66, 133, 244, 0.14) 20%, rgba(66, 133, 244, 0.36) 50%, rgba(66, 133, 244, 0.14) 80%);
+      background: linear-gradient(90deg, rgba(66, 133, 244, 0.14) 20%, rgba(66, 133, 244, 0.38) 50%, rgba(66, 133, 244, 0.14) 80%);
       background-size: 200% 100%;
       animation: blue-wave 1.15s infinite linear;
     }
@@ -614,7 +608,7 @@
       display: block;
     }
 
-    /* Textzeilen erscheinen und werden sanft blau markiert */
+    /* Zeilenweises Einblenden & blaue Markierungen */
     .reveal-line {
       opacity: 0;
       clip-path: inset(0 100% 0 0);
@@ -635,7 +629,7 @@
     }
 
     .blue-mark {
-      background: linear-gradient(90deg, rgba(66, 133, 244, 0.18), rgba(138, 180, 248, 0.24));
+      background: linear-gradient(90deg, rgba(66, 133, 244, 0.16), rgba(138, 180, 248, 0.24));
       color: #174ea6;
       padding: 1px 6px;
       border-radius: 6px;
@@ -649,6 +643,7 @@
       to { background-color: rgba(66, 133, 244, 0.16); }
     }
 
+    /* Quellen-Chips: blau vor Klick, grau nach Klick (wie bei Google AI Overviews) */
     .ai-sources {
       display: flex;
       flex-wrap: wrap;
@@ -675,6 +670,14 @@
       font-size: 12px;
       color: #174ea6;
       font-weight: 500;
+      cursor: pointer;
+      transition: background .2s, border-color .2s, color .2s;
+    }
+
+    .source-chip.visited {
+      background: #f1f3f4;
+      border-color: #dadce0;
+      color: #5f6368;
     }
 
     .source-dot {
@@ -688,6 +691,11 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      transition: background .2s;
+    }
+
+    .source-chip.visited .source-dot {
+      background: #70757a;
     }
 
     /* Klassische Suchergebnisse darunter */
@@ -977,7 +985,6 @@
         <span class="ai-label">Gemini</span>
       </div>
 
-      <!-- Blaue Lade-Linien beim Generieren -->
       <div class="loading-container" id="loading-container">
         <div class="status-text" id="loading-status">Quellen werden durchsucht …</div>
         <div class="blue-line w-96"></div>
@@ -1301,10 +1308,21 @@
       sourcesEl.className = "ai-sources";
       sourcesEl.style.animationDelay = `${lines.length * 0.42}s`;
       const label = escapeHtml(term || "Gurgle Wissen");
-      sourcesEl.innerHTML = `
-        <span class="source-chip"><span class="source-dot">W</span> Wikipedia • ${label}</span>
-        <span class="source-chip"><span class="source-dot">G</span> Gurgle Wissensdatenbank</span>
-      `;
+
+      const chip1 = document.createElement("button");
+      chip1.type = "button";
+      chip1.className = "source-chip";
+      chip1.innerHTML = `<span class="source-dot">W</span> Wikipedia • ${label}`;
+      chip1.addEventListener("click", () => chip1.classList.add("visited"));
+
+      const chip2 = document.createElement("button");
+      chip2.type = "button";
+      chip2.className = "source-chip";
+      chip2.innerHTML = `<span class="source-dot">G</span> Gurgle Wissensdatenbank`;
+      chip2.addEventListener("click", () => chip2.classList.add("visited"));
+
+      sourcesEl.appendChild(chip1);
+      sourcesEl.appendChild(chip2);
       answer.appendChild(sourcesEl);
     }
 
