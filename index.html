@@ -431,7 +431,7 @@
       margin-bottom: 18px;
     }
 
-    /* Echter Google "Übersicht mit KI"-Stil auf WEIßEM Hintergrund */
+    /* Echter Google "Übersicht mit KI"-Stil auf WEISSEM Hintergrund */
     #ai-overview {
       position: relative;
       width: 100%;
@@ -467,13 +467,13 @@
       letter-spacing: -0.1px;
     }
 
-    /* Echtes 4-Farben-Gemini-Sparkle */
+    /* Echtes Gemini-Logo exakt wie im Bild (Oben Rot, Links Gelb, Unten Grün, Rechts Blau) */
     .sparkle {
       width: 24px;
       height: 24px;
       flex: 0 0 auto;
       overflow: visible;
-      transform-origin: 12px 12px;
+      transform-origin: 14px 14px;
       transition: transform .3s ease;
     }
 
@@ -575,7 +575,7 @@
       100% { background-size: 100% 100%; }
     }
 
-    /* Quellen-Badges rechts neben Text / unten */
+    /* Quellen-Badges */
     .ai-sources {
       display: flex;
       flex-wrap: wrap;
@@ -791,7 +791,7 @@
       </svg>
     </div>
 
-    <!-- Echtes Google Gradient-"G" Icon (nur der Buchstabe G mit 4-Farben-Verlauf) -->
+    <!-- Echtes Google Gradient-"G" Icon -->
     <div class="g-badge" title="Gurgle" aria-label="Gurgle G">
       <svg viewBox="0 0 48 48" aria-hidden="true">
         <defs>
@@ -913,18 +913,34 @@
     <!-- Übersicht mit KI auf sauberem WEISSEM Hintergrund mit blauem Textmarker -->
     <section id="ai-overview">
       <div class="ai-heading">
-        <!-- Echtes 4-Farben-Gemini-Logo (abgerundeter 4-Zack-Stern mit Google-Verlauf) -->
+        <!-- Gemini-Logo exakt wie in deiner Vorlage: Oben Rot, Links Gelb, Unten Grün, Rechts Blau -->
         <svg class="sparkle thinking" id="gemini-sparkle" viewBox="0 0 28 28" aria-hidden="true">
           <defs>
-            <linearGradient id="gemini-4color-grad" x1="2" y1="2" x2="26" y2="26" gradientUnits="userSpaceOnUse">
+            <clipPath id="gemini-star-clip">
+              <path d="M14 1.5c.35 6.85 5.15 11.65 12.5 12.5-7.35.85-12.15 5.65-12.5 12.5-.35-6.85-5.15-11.65-12.5-12.5C8.85 13.15 13.65 8.35 14 1.5z"/>
+            </clipPath>
+            <radialGradient id="gem-top-red" cx="14" cy="2" r="14" gradientUnits="userSpaceOnUse">
               <stop offset="0%" stop-color="#ea4335"/>
-              <stop offset="30%" stop-color="#fbbc05"/>
-              <stop offset="62%" stop-color="#34a853"/>
-              <stop offset="100%" stop-color="#4285f4"/>
-            </linearGradient>
+              <stop offset="55%" stop-color="#ea4335" stop-opacity="0.72"/>
+              <stop offset="100%" stop-color="#ea4335" stop-opacity="0"/>
+            </radialGradient>
+            <radialGradient id="gem-left-yellow" cx="2" cy="14" r="14" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#fbbc05"/>
+              <stop offset="55%" stop-color="#fbbc05" stop-opacity="0.78"/>
+              <stop offset="100%" stop-color="#fbbc05" stop-opacity="0"/>
+            </radialGradient>
+            <radialGradient id="gem-bottom-green" cx="14" cy="26" r="14" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#34a853"/>
+              <stop offset="55%" stop-color="#34a853" stop-opacity="0.78"/>
+              <stop offset="100%" stop-color="#34a853" stop-opacity="0"/>
+            </radialGradient>
           </defs>
-          <path fill="url(#gemini-4color-grad)"
-            d="M14 2c.35 6.85 5.15 11.65 12 12-6.85.35-11.65 5.15-12 12-.35-6.85-5.15-11.65-12-12 6.85-.35 11.65-5.15 12-12z"/>
+          <g clip-path="url(#gemini-star-clip)">
+            <rect width="28" height="28" fill="#4285f4"/>
+            <rect width="28" height="28" fill="url(#gem-left-yellow)"/>
+            <rect width="28" height="28" fill="url(#gem-bottom-green)"/>
+            <rect width="28" height="28" fill="url(#gem-top-red)"/>
+          </g>
         </svg>
         <span class="gemini-title">Übersicht mit KI</span>
       </div>
