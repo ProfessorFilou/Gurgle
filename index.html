@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Google</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: #202124;
+      background: #fff;
+      font-family: "Google Sans Flex", Arial, sans-serif;
+    }
+
+    header {
+      display: flex;
+      justify-content: flex-end;
+      padding: 20px 28px;
+      color: #555;
+      font-size: 13px;
+    }
+
+    main {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 12vh 20px 50px;
+    }
+
+    .logo {
+      margin: 0 0 28px;
+      font-size: clamp(64px, 12vw, 88px);
+      font-weight: 500;
+      letter-spacing: -4px;
+    }
+
+    /* Offizielle Google-Farben für G-o-o-g-l-e */
+    .logo span:nth-child(1), .logo span:nth-child(4) { color: #4285f4; }
+    .logo span:nth-child(2), .logo span:nth-child(6) { color: #ea4335; }
+    .logo span:nth-child(3) { color: #fbbc05; }
+    .logo span:nth-child(5) { color: #34a853; }
+
+    .search {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      width: min(580px, 94vw);
+      height: 48px;
+      padding: 0 16px;
+      border: 1px solid #dfe1e5;
+      border-radius: 30px;
+      box-shadow: 0 1px 6px #20212422;
+      transition: box-shadow .2s;
+    }
+
+    .search:hover, .search:focus-within {
+      border-color: transparent;
+      box-shadow: 0 2px 10px #20212433;
+    }
+
+    .search input {
+      flex: 1;
+      min-width: 0;
+      color: #202124;
+      background: transparent;
+      border: 0;
+      outline: 0;
+      font: inherit;
+      font-size: 16px;
+    }
+
+    .icon {
+      width: 20px;
+      height: 20px;
+      flex: 0 0 auto;
+      fill: #5f6368;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .page-button {
+      padding: 10px 16px;
+      color: #3c4043;
+      background: #f8f9fa;
+      border: 1px solid #f8f9fa;
+      border-radius: 5px;
+      font: inherit;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .page-button:hover {
+      border-color: #dadce0;
+      box-shadow: 0 1px 1px #0001;
+    }
+
+    /* Gemini-KI-Karte im Google-Suchergebnis */
+    #ai-overview {
+      display: none;
+      width: min(580px, 94vw);
+      margin-top: 30px;
+      padding: 20px 22px;
+      background: linear-gradient(145deg, #f8faff 0%, #f5f3ff 100%);
+      border: 1px solid #d2e3fc;
+      border-radius: 24px;
+      box-shadow: 0 6px 24px #4285f414;
+      opacity: 0;
+      transform: translateY(12px);
+    }
+
+    #ai-overview.show {
+      display: block;
+      animation: card-in .55s ease forwards;
+    }
+
+    @keyframes card-in {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .ai-heading {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .gemini-title {
+      background: linear-gradient(74deg, #4285f4 0%, #9b72cb 50%, #d96570 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .sparkle {
+      width: 24px;
+      height: 24px;
+      overflow: visible;
+      animation: sparkle-glow 1.5s ease-in-out infinite alternate;
+    }
+
+    @keyframes sparkle-glow {
+      from { filter: drop-shadow(0 0 2px #9b72cb66); transform: rotate(-10deg) scale(0.95); }
+      to { filter: drop-shadow(0 0 8px #4285f499); transform: rotate(10deg) scale(1.06); }
+    }
+
+    .ai-label {
+      margin-left: auto;
+      padding: 3px 9px;
+      border-radius: 12px;
+      background: #e8f0fe;
+      color: #1967d2;
+      font-size: 11px;
+      font-weight: 500;
+    }
+
+    .loading-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #5f6368;
+      font-size: 14px;
+    }
+
+    .mini-spinner {
+      width: 17px;
+      height: 17px;
+      border: 2px solid #e0e7ff;
+      border-top-color: #4285f4;
+      border-right-color: #9b72cb;
+      border-radius: 50%;
+      animation: spin .7s linear infinite;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    #ai-answer {
+      display: none;
+      color: #202124;
+      font-size: 14.5px;
+      line-height: 1.6;
+    }
+
+    #ai-answer.show {
+      display: block;
+      animation: answer-in .45s ease both;
+    }
+
+    @keyframes answer-in {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    #overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 5;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: rgba(0, 0, 0, .68);
+      backdrop-filter: blur(5px);
+    }
+
+    #window {
+      width: min(900px, 94vw);
+      overflow: hidden;
+      background: #111;
+      border: 1px solid #ffffff30;
+      border-radius: 24px;
+      box-shadow: 0 24px 90px #0008;
+      animation: window-in .35s cubic-bezier(.2,.8,.2,1) both;
+    }
+
+    @keyframes window-in {
+      from { opacity: 0; transform: scale(.92) translateY(12px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .window-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      color: #eee;
+      background: #1c1c1f;
+      font-size: 14px;
+    }
+
+    .close-button {
+      width: 34px;
+      height: 34px;
+      padding: 0;
+      color: #fff;
+      background: #38383d;
+      border: 0;
+      border-radius: 50%;
+      font-size: 22px;
+      cursor: pointer;
+    }
+
+    .close-button:hover { background: #55555b; }
+
+    #gif {
+      display: block;
+      width: 100%;
+      max-height: 78vh;
+      object-fit: contain;
+      background: #000;
+    }
+
+    @media (max-width: 520px) {
+      main { padding-top: 14vh; }
+      #overlay { padding: 14px; }
+      #window { border-radius: 18px; }
+    }
+  </style>
+</head>
+
+<body>
+  <header>Google</header>
+
+  <main>
+    <h1 class="logo" aria-label="Google">
+      <span>G</span><span>o</span><span>o</span><span>g</span><span>l</span><span>e</span>
+    </h1>
+
+    <label class="search">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 1 0-.71.71l.27.28v.78L20 21.49 21.49 20l-5.99-6zm-5 0A4.5 4.5 0 1 1 10.5 5a4.5 4.5 0 0 1 0 9z"/>
+      </svg>
+
+      <input id="query" type="text" placeholder="Suchbegriff eingeben …" enterkeyhint="search">
+
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.93V21h2v-3.07A7 7 0 0 0 19 11z"/>
+      </svg>
+    </label>
+
+    <div class="buttons">
+      <button class="page-button" id="search-button" type="button">Google-Suche</button>
+      <button class="page-button" id="surprise-button" type="button">Auf gut Glück!</button>
+    </div>
+
+    <section id="ai-overview">
+      <div class="ai-heading">
+        <svg class="sparkle" viewBox="0 0 24 24" aria-hidden="true">
+          <defs>
+            <linearGradient id="sparkle-gradient" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#4285f4"/>
+              <stop offset="50%" stop-color="#9b72cb"/>
+              <stop offset="100%" stop-color="#d96570"/>
+            </linearGradient>
+          </defs>
+          <path fill="url(#sparkle-gradient)"
+            d="M12 1.8c.8 5.4 2.8 7.4 8.2 8.2-5.4.8-7.4 2.8-8.2 8.2-.8-5.4-2.8-7.4-8.2-8.2 5.4-.8 7.4-2.8 8.2-8.2z"/>
+          <path fill="url(#sparkle-gradient)"
+            d="M19 15.5c.3 2 1.1 2.8 3.1 3.1-2 .3-2.8 1.1-3.1 3.1-.3-2-1.1-2.8-3.1-3.1 2-.3 2.8-1.1 3.1-3.1z"/>
+        </svg>
+        <span class="gemini-title">Gemini</span>
+        <span class="ai-label">Übersicht mit KI</span>
+      </div>
+
+      <div class="loading-row" id="loading-row">
+        <span class="mini-spinner"></span>
+        <span>Gemini denkt nach …</span>
+      </div>
+
+      <div id="ai-answer">
+        Hier ist die kurze Antwort auf deine Suche. Einen Moment — ich zeige dir gleich mehr.
+      </div>
+    </section>
+  </main>
+
+  <div id="overlay">
+    <section id="window" role="dialog" aria-modal="true" aria-label="Ergebnis">
+      <div class="window-bar">
+        <span>Ergebnis</span>
+        <button class="close-button" id="close-button" type="button" aria-label="Schließen">×</button>
+      </div>
+
+      <img
+        id="gif"
+        src="https://media.giphy.com/media/Ju7l5y9osyymQ/giphy.gif"
+        alt="Animiertes GIF">
+
+      <audio id="sound" src="OkSound.mp3" loop></audio>
+    </section>
+  </div>
+
+  <script>
+    const overlay = document.getElementById("overlay");
+    const sound = document.getElementById("sound");
+    const queryInput = document.getElementById("query");
+    let runId = 0;
+
+    function startSearch() {
+      // Tastatur direkt beim Absenden ausblenden, bevor die KI-Animation startet
+      queryInput.blur();
+      if (document.activeElement instanceof HTMLElement) {
+        document.activeElement.blur();
+      }
+
+      const thisRun = ++runId;
+      const overview = document.getElementById("ai-overview");
+      const loading = document.getElementById("loading-row");
+      const answer = document.getElementById("ai-answer");
+
+      overview.classList.remove("show");
+      answer.classList.remove("show");
+      loading.style.display = "flex";
+
+      // Beginnt stumm durch den Klick; der Ton wird beim Erscheinen des Fensters aktiviert.
+      sound.pause();
+      sound.currentTime = 0;
+      sound.volume = 0;
+      sound.play().catch(() => {});
+
+      setTimeout(() => {
+        if (thisRun !== runId) return;
+
+        overview.style.display = "block";
+        requestAnimationFrame(() => overview.classList.add("show"));
+      }, 250);
+
+      setTimeout(() => {
+        if (thisRun !== runId) return;
+
+        loading.style.display = "none";
+        answer.classList.add("show");
+      }, 1500);
+
+      setTimeout(() => {
+        if (thisRun !== runId) return;
+
+        overlay.style.display = "flex";
+        sound.currentTime = 0;
+        sound.volume = 1;
+      }, 3600);
+    }
+
+    document.getElementById("search-button")
+      .addEventListener("click", startSearch);
+
+    document.getElementById("surprise-button")
+      .addEventListener("click", startSearch);
+
+    queryInput.addEventListener("keydown", event => {
+      if (event.key === "Enter") {
+        event.preventDefault();
+        startSearch();
+      }
+    });
+
+    document.getElementById("close-button")
+      .addEventListener("click", () => {
+        runId++;
+        sound.pause();
+        sound.currentTime = 0;
+        sound.volume = 1;
+        overlay.style.display = "none";
+      });
+  </script>
+</body>
+</html>
