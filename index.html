@@ -20,22 +20,26 @@
       font-family: "Google Sans Flex", Arial, sans-serif;
     }
 
-    /* Punkt 6: Authentischer Google-Header */
-    header {
+    /* ================= STARTSEITEN-HEADER ================= */
+    .home-header {
       display: flex;
       align-items: center;
       justify-content: flex-end;
-      gap: 16px;
-      padding: 14px 20px;
+      gap: 15px;
+      padding: 12px 18px;
       font-size: 13px;
     }
 
-    header a {
+    body.is-results .home-header {
+      display: none;
+    }
+
+    .home-header a {
       color: #202124;
       text-decoration: none;
     }
 
-    header a:hover {
+    .home-header a:hover {
       text-decoration: underline;
     }
 
@@ -59,26 +63,138 @@
       fill: #5f6368;
     }
 
-    .avatar {
-      width: 32px;
-      height: 32px;
+    /* Realitätsgetreues Google-Profilbild mit 4-Farben-Ring */
+    .avatar-ring {
+      width: 38px;
+      height: 38px;
       border-radius: 50%;
-      background: linear-gradient(135deg, #4285f4, #34a853);
-      color: #fff;
-      font-weight: 600;
-      font-size: 14px;
+      padding: 2.5px;
+      background: conic-gradient(
+        from -45deg,
+        #ea4335 0deg 90deg,
+        #4285f4 90deg 210deg,
+        #34a853 210deg 300deg,
+        #fbbc05 300deg 360deg
+      );
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      user-select: none;
+      transition: box-shadow .15s;
+      flex: 0 0 auto;
     }
 
-    main {
+    .avatar-ring:hover {
+      box-shadow: 0 0 0 4px #f1f3f4;
+    }
+
+    .avatar-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: #fff;
+      padding: 1.5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .avatar-core {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: #1a73e8;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .avatar-core svg {
+      width: 20px;
+      height: 20px;
+      fill: #fff;
+      transform: translateY(2px);
+    }
+
+    /* ================= ERGEBNISSEITEN-HEADER (SERP) ================= */
+    .results-header {
+      display: none;
+      border-bottom: 1px solid #ebebeb;
+      background: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 3;
+    }
+
+    body.is-results .results-header {
+      display: block;
+    }
+
+    .results-top {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      padding: 18px 24px 10px;
+    }
+
+    .mini-logo {
+      font-size: 28px;
+      font-weight: 500;
+      letter-spacing: -1.5px;
+      text-decoration: none;
+      user-select: none;
+      cursor: pointer;
+      flex: 0 0 auto;
+    }
+
+    .mini-logo span:nth-child(1), .mini-logo span:nth-child(4),
+    .logo span:nth-child(1), .logo span:nth-child(4) { color: #4285f4; }
+    .mini-logo span:nth-child(2), .mini-logo span:nth-child(6),
+    .logo span:nth-child(2), .logo span:nth-child(6) { color: #ea4335; }
+    .mini-logo span:nth-child(3),
+    .logo span:nth-child(3) { color: #fbbc05; }
+    .mini-logo span:nth-child(5),
+    .logo span:nth-child(5) { color: #34a853; }
+
+    .results-right {
+      margin-left: auto;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .results-tabs {
+      display: flex;
+      gap: 22px;
+      padding-left: 146px;
+      font-size: 14px;
+      color: #5f6368;
+    }
+
+    .tab {
+      padding: 10px 4px;
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+    }
+
+    .tab.active {
+      color: #1a73e8;
+      font-weight: 500;
+      border-bottom-color: #1a73e8;
+    }
+
+    /* ================= STARTSEITEN-BEREICH ================= */
+    #home-view {
       display: flex;
       flex-direction: column;
       align-items: center;
       padding: 10vh 20px 50px;
+    }
+
+    body.is-results #home-view {
+      display: none;
     }
 
     .logo {
@@ -89,23 +205,22 @@
       user-select: none;
     }
 
-    .logo span:nth-child(1), .logo span:nth-child(4) { color: #4285f4; }
-    .logo span:nth-child(2), .logo span:nth-child(6) { color: #ea4335; }
-    .logo span:nth-child(3) { color: #fbbc05; }
-    .logo span:nth-child(5) { color: #34a853; }
-
-    /* Suchleiste + Autocomplete-Wrapper */
+    /* Suchleiste + Autocomplete */
     .search-wrapper {
       position: relative;
       width: min(580px, 94vw);
     }
 
+    .results-top .search-wrapper {
+      width: min(640px, 100%);
+    }
+
     .search {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 12px;
       width: 100%;
-      height: 48px;
+      height: 46px;
       padding: 0 16px;
       background: #fff;
       border: 1px solid #dfe1e5;
@@ -142,9 +257,13 @@
       height: 20px;
       flex: 0 0 auto;
       fill: #5f6368;
+      cursor: pointer;
     }
 
-    /* Punkt 3: API-Suchvorschläge Dropdown */
+    .icon.blue {
+      fill: #4285f4;
+    }
+
     .suggestions {
       display: none;
       position: absolute;
@@ -208,23 +327,38 @@
       box-shadow: 0 1px 1px #0001;
     }
 
-    /* Gemini-KI-Karte */
-    #ai-overview {
+    /* ================= ERGEBNISSEITEN-INHALT ================= */
+    #results-view {
       display: none;
-      width: min(580px, 94vw);
-      margin-top: 30px;
+      padding: 16px 24px 60px 146px;
+      max-width: 820px;
+    }
+
+    body.is-results #results-view {
+      display: block;
+    }
+
+    .stats-line {
+      color: #70757a;
+      font-size: 13px;
+      margin-bottom: 16px;
+    }
+
+    /* Gemini Übersicht mit KI oben auf der Ergebnisseite */
+    #ai-overview {
+      width: 100%;
+      margin-bottom: 28px;
       padding: 20px 22px;
-      background: linear-gradient(145deg, #f8faff 0%, #f5f3ff 100%);
+      background: linear-gradient(145deg, #f4f7ff 0%, #f5f1ff 100%);
       border: 1px solid #d2e3fc;
-      border-radius: 24px;
-      box-shadow: 0 6px 24px #4285f414;
+      border-radius: 20px;
+      box-shadow: 0 4px 18px #4285f412;
       opacity: 0;
-      transform: translateY(12px);
+      transform: translateY(10px);
     }
 
     #ai-overview.show {
-      display: block;
-      animation: card-in .55s ease forwards;
+      animation: card-in .45s ease forwards;
     }
 
     @keyframes card-in {
@@ -247,8 +381,8 @@
     }
 
     .sparkle {
-      width: 24px;
-      height: 24px;
+      width: 23px;
+      height: 23px;
       overflow: visible;
       animation: sparkle-glow 1.5s ease-in-out infinite alternate;
     }
@@ -260,7 +394,7 @@
 
     .ai-label {
       margin-left: auto;
-      padding: 3px 9px;
+      padding: 3px 10px;
       border-radius: 12px;
       background: #e8f0fe;
       color: #1967d2;
@@ -291,7 +425,7 @@
     #ai-answer {
       display: none;
       color: #202124;
-      font-size: 14.5px;
+      font-size: 15px;
       line-height: 1.65;
     }
 
@@ -299,7 +433,6 @@
       display: block;
     }
 
-    /* Punkt 1: Zeilenweise entlangfahren / aufdecken */
     .reveal-line {
       opacity: 0;
       clip-path: inset(0 100% 0 0);
@@ -319,6 +452,61 @@
       }
     }
 
+    /* Klassische Google-Suchergebnisse darunter */
+    .serp-list {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .serp-item {
+      max-width: 600px;
+    }
+
+    .serp-source {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 4px;
+      font-size: 12px;
+      color: #4d5156;
+    }
+
+    .serp-favicon {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #f1f3f4;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      font-size: 12px;
+      color: #202124;
+    }
+
+    .serp-title {
+      color: #1a0dab;
+      font-size: 19px;
+      font-weight: 400;
+      margin: 2px 0 6px;
+      text-decoration: none;
+      display: inline-block;
+      cursor: pointer;
+    }
+
+    .serp-title:hover {
+      text-decoration: underline;
+    }
+
+    .serp-snippet {
+      color: #4d5156;
+      font-size: 14px;
+      line-height: 1.55;
+      margin: 0;
+    }
+
+    /* Overlay für die Überraschung */
     #overlay {
       display: none;
       position: fixed;
@@ -378,8 +566,24 @@
       background: #000;
     }
 
-    @media (max-width: 520px) {
-      main { padding-top: 10vh; }
+    @media (max-width: 760px) {
+      .results-top {
+        flex-wrap: wrap;
+        padding: 14px 16px 8px;
+        gap: 12px;
+      }
+      .results-top .search-wrapper {
+        order: 3;
+        width: 100%;
+      }
+      .results-tabs {
+        padding-left: 16px;
+        gap: 16px;
+        overflow-x: auto;
+      }
+      #results-view {
+        padding: 14px 16px 50px;
+      }
       #overlay { padding: 14px; }
       #window { border-radius: 18px; }
     }
@@ -387,8 +591,8 @@
 </head>
 
 <body>
-  <!-- Punkt 6: Google-Navigation oben rechts -->
-  <header>
+  <!-- ================= STARTSEITEN-HEADER ================= -->
+  <header class="home-header">
     <a href="#gmail" onclick="event.preventDefault()">Gmail</a>
     <a href="#bilder" onclick="event.preventDefault()">Bilder</a>
     <div class="apps-btn" title="Google-Apps" aria-label="Google-Apps">
@@ -396,36 +600,97 @@
         <path d="M6 8c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm6 12c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm-6 0c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0-6c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm6 0c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm4-8c0 1.1.9 2 2 2s2-.9 2-2-.9-2-2-2-2 .9-2 2zm-4 2c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm6 6c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 6c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2z"/>
       </svg>
     </div>
-    <div class="avatar" title="Google-Konto">G</div>
+    <div class="avatar-ring" title="Google-Konto">
+      <div class="avatar-inner">
+        <div class="avatar-core">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/>
+          </svg>
+        </div>
+      </div>
+    </div>
   </header>
 
-  <main>
+  <!-- ================= ERGEBNISSEITEN-HEADER ================= -->
+  <header class="results-header">
+    <div class="results-top">
+      <a class="mini-logo" id="back-home" aria-label="Google Startseite">
+        <span>G</span><span>o</span><span>o</span><span>g</span><span>l</span><span>e</span>
+      </a>
+
+      <div class="search-wrapper" id="results-search-wrapper">
+        <label class="search">
+          <input id="results-query" type="text" placeholder="Suchbegriff eingeben …" autocomplete="off" enterkeyhint="search">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.93V21h2v-3.07A7 7 0 0 0 19 11z"/>
+          </svg>
+          <svg class="icon blue" id="results-search-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 1 0-.71.71l.27.28v.78L20 21.49 21.49 20l-5.99-6zm-5 0A4.5 4.5 0 1 1 10.5 5a4.5 4.5 0 0 1 0 9z"/>
+          </svg>
+        </label>
+        <div class="suggestions" id="results-suggestions"></div>
+      </div>
+
+      <div class="results-right">
+        <div class="apps-btn" title="Google-Apps" aria-label="Google-Apps">
+          <svg viewBox="0 0 24 24">
+            <path d="M6 8c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm6 12c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm-6 0c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0-6c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm6 0c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm4-8c0 1.1.9 2 2 2s2-.9 2-2-.9-2-2-2-2 .9-2 2zm-4 2c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm6 6c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 6c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2z"/>
+          </svg>
+        </div>
+        <div class="avatar-ring" title="Google-Konto">
+          <div class="avatar-inner">
+            <div class="avatar-core">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="results-tabs">
+      <div class="tab active">Alle</div>
+      <div class="tab">Bilder</div>
+      <div class="tab">Videos</div>
+      <div class="tab">News</div>
+      <div class="tab">Shopping</div>
+    </div>
+  </header>
+
+  <!-- ================= STARTSEITE ================= -->
+  <main id="home-view">
     <h1 class="logo" aria-label="Google">
       <span>G</span><span>o</span><span>o</span><span>g</span><span>l</span><span>e</span>
     </h1>
 
-    <div class="search-wrapper" id="search-wrapper">
+    <div class="search-wrapper" id="home-search-wrapper">
       <label class="search">
         <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
           <path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 1 0-.71.71l.27.28v.78L20 21.49 21.49 20l-5.99-6zm-5 0A4.5 4.5 0 1 1 10.5 5a4.5 4.5 0 0 1 0 9z"/>
         </svg>
 
-        <input id="query" type="text" placeholder="Suchbegriff eingeben …" autocomplete="off" enterkeyhint="search">
+        <input id="home-query" type="text" placeholder="Suchbegriff eingeben …" autocomplete="off" enterkeyhint="search">
 
         <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
           <path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.93V21h2v-3.07A7 7 0 0 0 19 11z"/>
         </svg>
       </label>
 
-      <!-- Punkt 3: API-Suchvorschläge -->
-      <div class="suggestions" id="suggestions"></div>
+      <div class="suggestions" id="home-suggestions"></div>
     </div>
 
     <div class="buttons">
       <button class="page-button" id="search-button" type="button">Google-Suche</button>
       <button class="page-button" id="surprise-button" type="button">Auf gut Glück!</button>
     </div>
+  </main>
 
+  <!-- ================= ERGEBNISSEITE ================= -->
+  <main id="results-view">
+    <div class="stats-line" id="stats-line">Ungefähr 14.800.000 Ergebnisse (0,31 Sekunden)</div>
+
+    <!-- Gemini KI-Übersicht ganz oben -->
     <section id="ai-overview">
       <div class="ai-heading">
         <svg class="sparkle" viewBox="0 0 24 24" aria-hidden="true">
@@ -452,8 +717,12 @@
 
       <div id="ai-answer"></div>
     </section>
+
+    <!-- Klassische Suchergebnisse darunter -->
+    <div class="serp-list" id="serp-list"></div>
   </main>
 
+  <!-- ================= OVERLAY ================= -->
   <div id="overlay">
     <section id="window" role="dialog" aria-modal="true" aria-label="Ergebnis">
       <div class="window-bar">
@@ -473,70 +742,85 @@
   <script>
     const overlay = document.getElementById("overlay");
     const sound = document.getElementById("sound");
-    const queryInput = document.getElementById("query");
-    const searchWrapper = document.getElementById("search-wrapper");
-    const suggestionsBox = document.getElementById("suggestions");
+    const homeInput = document.getElementById("home-query");
+    const resultsInput = document.getElementById("results-query");
     let runId = 0;
-    let suggestTimeout = null;
 
-    // Punkt 3: Wikipedia OpenSearch API für echte Suchvorschläge
-    async function fetchSuggestions(term) {
-      if (!term.trim()) {
-        hideSuggestions();
-        return;
+    function escapeHtml(str) {
+      const div = document.createElement("div");
+      div.textContent = str;
+      return div.innerHTML;
+    }
+
+    // Autocomplete für beide Suchfelder (Startseite & Ergebnisseite)
+    function bindAutocomplete(inputEl, wrapperEl, listEl) {
+      let timer = null;
+
+      function hide() {
+        wrapperEl.classList.remove("has-suggestions");
       }
 
-      try {
-        const url = `https://de.wikipedia.org/w/api.php?action=opensearch&search=${encodeURIComponent(term)}&limit=5&namespace=0&format=json&origin=*`;
-        const res = await fetch(url);
-        const data = await res.json();
-        const results = data[1] || [];
-
-        if (!results.length || document.activeElement !== queryInput) {
-          hideSuggestions();
+      inputEl.addEventListener("input", () => {
+        clearTimeout(timer);
+        const term = inputEl.value.trim();
+        if (!term) {
+          hide();
           return;
         }
+        timer = setTimeout(async () => {
+          try {
+            const url = `https://de.wikipedia.org/w/api.php?action=opensearch&search=${encodeURIComponent(term)}&limit=5&namespace=0&format=json&origin=*`;
+            const res = await fetch(url);
+            const data = await res.json();
+            const results = data[1] || [];
 
-        suggestionsBox.innerHTML = "";
-        results.forEach(item => {
-          const row = document.createElement("div");
-          row.className = "suggestion-item";
-          row.innerHTML = `
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 1 0-.71.71l.27.28v.78L20 21.49 21.49 20l-5.99-6zm-5 0A4.5 4.5 0 1 1 10.5 5a4.5 4.5 0 0 1 0 9z"/>
-            </svg>
-            <span></span>
-          `;
-          row.querySelector("span").textContent = item;
-          row.addEventListener("mousedown", e => {
-            e.preventDefault();
-            queryInput.value = item;
-            hideSuggestions();
-            startSearch();
-          });
-          suggestionsBox.appendChild(row);
-        });
+            if (!results.length || document.activeElement !== inputEl) {
+              hide();
+              return;
+            }
 
-        searchWrapper.classList.add("has-suggestions");
-      } catch {
-        hideSuggestions();
-      }
+            listEl.innerHTML = "";
+            results.forEach(item => {
+              const row = document.createElement("div");
+              row.className = "suggestion-item";
+              row.innerHTML = `
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 1 0-.71.71l.27.28v.78L20 21.49 21.49 20l-5.99-6zm-5 0A4.5 4.5 0 1 1 10.5 5a4.5 4.5 0 0 1 0 9z"/>
+                </svg>
+                <span></span>
+              `;
+              row.querySelector("span").textContent = item;
+              row.addEventListener("mousedown", e => {
+                e.preventDefault();
+                hide();
+                startSearch(item);
+              });
+              listEl.appendChild(row);
+            });
+
+            wrapperEl.classList.add("has-suggestions");
+          } catch {
+            hide();
+          }
+        }, 160);
+      });
+
+      inputEl.addEventListener("blur", () => setTimeout(hide, 120));
+      return hide;
     }
 
-    function hideSuggestions() {
-      searchWrapper.classList.remove("has-suggestions");
-    }
+    const hideHomeSug = bindAutocomplete(
+      homeInput,
+      document.getElementById("home-search-wrapper"),
+      document.getElementById("home-suggestions")
+    );
 
-    queryInput.addEventListener("input", () => {
-      clearTimeout(suggestTimeout);
-      suggestTimeout = setTimeout(() => fetchSuggestions(queryInput.value), 160);
-    });
+    const hideResultsSug = bindAutocomplete(
+      resultsInput,
+      document.getElementById("results-search-wrapper"),
+      document.getElementById("results-suggestions")
+    );
 
-    queryInput.addEventListener("blur", () => {
-      setTimeout(hideSuggestions, 120);
-    });
-
-    // Punkt 1: Hilfsfunktion für zeilenweises Entlangfahren
     function renderAnimatedLines(lines) {
       const answer = document.getElementById("ai-answer");
       answer.innerHTML = "";
@@ -550,27 +834,71 @@
       });
     }
 
-    function escapeHtml(str) {
-      const div = document.createElement("div");
-      div.textContent = str;
-      return div.innerHTML;
+    function renderSerpResults(term) {
+      const list = document.getElementById("serp-list");
+      const displayTerm = term || "Aktuelle Suche";
+      const safeTerm = escapeHtml(displayTerm);
+      const slug = encodeURIComponent(displayTerm.replace(/\s+/g, "_"));
+
+      list.innerHTML = `
+        <article class="serp-item">
+          <div class="serp-source">
+            <div class="serp-favicon">W</div>
+            <div>
+              <div><strong>Wikipedia</strong></div>
+              <div>https://de.wikipedia.org › wiki › ${safeTerm}</div>
+            </div>
+          </div>
+          <a class="serp-title" onclick="event.preventDefault()">${safeTerm} – Wikipedia</a>
+          <p class="serp-snippet">
+            Alle wichtigen Hintergrundinformationen, Definitionen und aktuelle Fakten rund um das Thema <strong>${safeTerm}</strong> im Überblick.
+          </p>
+        </article>
+
+        <article class="serp-item">
+          <div class="serp-source">
+            <div class="serp-favicon">N</div>
+            <div>
+              <div><strong>Nachrichten & Wissen</strong></div>
+              <div>https://www.wissen-aktuell.de › ${slug.toLowerCase()}</div>
+            </div>
+          </div>
+          <a class="serp-title" onclick="event.preventDefault()">${safeTerm}: Das musst du darüber wissen</a>
+          <p class="serp-snippet">
+            Zusammenfassung der wichtigsten Erkenntnisse und Hintergründe zu <strong>${safeTerm}</strong> – kompakt und verständlich erklärt.
+          </p>
+        </article>
+      `;
     }
 
-    // Punkt 2 & Standard-Suche
-    function startSearch(customLines = null, extraReadTime = 0) {
-      hideSuggestions();
+    function startSearch(forcedTerm = null, customLines = null, extraReadTime = 0) {
+      hideHomeSug();
+      hideResultsSug();
 
-      // Tastatur vor der KI-Animation ausblenden
-      queryInput.blur();
+      // Tastatur sofort ausblenden
+      homeInput.blur();
+      resultsInput.blur();
       if (document.activeElement instanceof HTMLElement) {
         document.activeElement.blur();
       }
+
+      const term = (forcedTerm !== null
+        ? forcedTerm
+        : (document.body.classList.contains("is-results") ? resultsInput.value : homeInput.value)
+      ).trim();
+
+      homeInput.value = term;
+      resultsInput.value = term;
+
+      // Wechsel auf die Google-Ergebnisseite
+      document.body.classList.add("is-results");
+      window.scrollTo({ top: 0, behavior: "instant" });
+      renderSerpResults(term);
 
       const thisRun = ++runId;
       const overview = document.getElementById("ai-overview");
       const loading = document.getElementById("loading-row");
       const answer = document.getElementById("ai-answer");
-      const term = queryInput.value.trim();
 
       overview.classList.remove("show");
       answer.classList.remove("show");
@@ -593,29 +921,27 @@
 
       setTimeout(() => {
         if (thisRun !== runId) return;
-        overview.style.display = "block";
         requestAnimationFrame(() => overview.classList.add("show"));
-      }, 250);
+      }, 150);
 
       setTimeout(() => {
         if (thisRun !== runId) return;
         loading.style.display = "none";
         renderAnimatedLines(lines);
         answer.classList.add("show");
-      }, 1450);
+      }, 1350);
 
       setTimeout(() => {
         if (thisRun !== runId) return;
         overlay.style.display = "flex";
         sound.currentTime = 0;
         sound.volume = 1;
-      }, 3700 + extraReadTime);
+      }, 3650 + extraReadTime);
     }
 
-    // Punkt 5: "Auf gut Glück!" holt echten Wikipedia Random Fact (2 Sätze)
     async function startRandomFact() {
-      hideSuggestions();
-      queryInput.blur();
+      hideHomeSug();
+      homeInput.blur();
 
       const fallbackFacts = [
         {
@@ -640,20 +966,17 @@
         const title = data.title || "Zufälliges Wissen";
         const extract = (data.extract || "").trim();
 
-        // Erste 2 Sätze aus dem Artikel extrahieren
         const sentenceMatches = extract.match(/[^.!?]+[.!?]+/g) || [extract];
         const twoSentences = sentenceMatches.slice(0, 2).map(s => escapeHtml(s.trim()));
 
-        queryInput.value = title;
-        startSearch([
+        startSearch(title, [
           `<strong>Zufallsfakt zu „${escapeHtml(title)}“:</strong>`,
           ...twoSentences,
           `<em>Mehr Details werden geladen …</em>`
         ], 1400);
       } catch {
         const pick = fallbackFacts[Math.floor(Math.random() * fallbackFacts.length)];
-        queryInput.value = pick.title;
-        startSearch([
+        startSearch(pick.title, [
           `<strong>Zufallsfakt zu „${escapeHtml(pick.title)}“:</strong>`,
           ...pick.sentences.map(s => escapeHtml(s)),
           `<em>Mehr Details werden geladen …</em>`
@@ -661,18 +984,38 @@
       }
     }
 
+    // Events Startseite
     document.getElementById("search-button")
       .addEventListener("click", () => startSearch());
 
     document.getElementById("surprise-button")
       .addEventListener("click", startRandomFact);
 
-    queryInput.addEventListener("keydown", event => {
+    homeInput.addEventListener("keydown", event => {
       if (event.key === "Enter") {
         event.preventDefault();
         startSearch();
       }
     });
+
+    // Events Ergebnisseite
+    document.getElementById("results-search-icon")
+      .addEventListener("click", () => startSearch());
+
+    resultsInput.addEventListener("keydown", event => {
+      if (event.key === "Enter") {
+        event.preventDefault();
+        startSearch();
+      }
+    });
+
+    document.getElementById("back-home")
+      .addEventListener("click", () => {
+        runId++;
+        document.body.classList.remove("is-results");
+        homeInput.value = "";
+        resultsInput.value = "";
+      });
 
     document.getElementById("close-button")
       .addEventListener("click", () => {
