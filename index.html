@@ -67,22 +67,22 @@
 
     /* Konto-Avatar mit 4-Farben-Ring */
     .avatar-ring {
-      width: 38px;
-      height: 38px;
+      width: 40px;
+      height: 40px;
       border-radius: 50%;
       padding: 2.5px;
       background: conic-gradient(
-        from -45deg,
-        #ea4335 0deg 90deg,
-        #4285f4 90deg 210deg,
-        #34a853 210deg 300deg,
-        #fbbc05 300deg 360deg
+        from -35deg,
+        #4285f4 0deg 115deg,
+        #ea4335 115deg 195deg,
+        #fbbc05 195deg 275deg,
+        #34a853 275deg 360deg
       );
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      transition: box-shadow .15s;
+      transition: transform .15s, box-shadow .15s;
       flex: 0 0 auto;
     }
 
@@ -90,12 +90,16 @@
       box-shadow: 0 0 0 4px #f1f3f4;
     }
 
+    .avatar-ring:active {
+      transform: scale(0.96);
+    }
+
     .avatar-inner {
       width: 100%;
       height: 100%;
       border-radius: 50%;
       background: #fff;
-      padding: 1.5px;
+      padding: 2px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -106,7 +110,6 @@
       height: 100%;
       border-radius: 50%;
       background: #1a73e8;
-      color: #fff;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -114,10 +117,10 @@
     }
 
     .avatar-core svg {
-      width: 20px;
-      height: 20px;
+      width: 21px;
+      height: 21px;
       fill: #fff;
-      transform: translateY(2px);
+      transform: translateY(2.5px);
     }
 
     /* ================= GURGLE-WORTMARKE ================= */
@@ -125,7 +128,6 @@
       display: inline-flex;
       align-items: baseline;
       font-weight: 500;
-      letter-spacing: -2.5px;
       user-select: none;
       line-height: 1;
     }
@@ -137,7 +139,6 @@
     .brand-wordmark span:nth-child(3) { color: #fbbc05; }
     .brand-wordmark span:nth-child(5) { color: #34a853; }
 
-    /* Typisch leicht gedrehtes "e" am Ende */
     .brand-wordmark span:nth-child(6) {
       display: inline-block;
       transform: rotate(-14deg) translateY(-1px);
@@ -188,6 +189,7 @@
 
     .results-tabs {
       display: flex;
+      align-items: center;
       gap: 22px;
       padding-left: 144px;
       font-size: 14px;
@@ -199,6 +201,9 @@
       cursor: pointer;
       border-bottom: 3px solid transparent;
       user-select: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
 
     .tab:hover {
@@ -209,6 +214,25 @@
       color: #1a73e8;
       font-weight: 500;
       border-bottom-color: #1a73e8;
+    }
+
+    /* Blau markierter KI-Suche Tab */
+    .tab.ai-tab {
+      background: #e8f0fe;
+      color: #1967d2;
+      border: 1px solid #aecbfa;
+      border-bottom-width: 1px;
+      border-radius: 18px;
+      padding: 6px 13px;
+      margin: 4px 0;
+      font-weight: 500;
+    }
+
+    .tab.ai-tab.active,
+    .tab.ai-tab:hover {
+      background: #d2e3fc;
+      color: #174ea6;
+      border-color: #4285f4;
     }
 
     /* ================= STARTSEITEN-BEREICH ================= */
@@ -227,23 +251,23 @@
     /* Suchleiste + Autocomplete */
     .search-wrapper {
       position: relative;
-      width: min(584px, 94vw);
+      width: min(610px, 94vw);
     }
 
     .results-top .search-wrapper {
-      width: min(650px, 100%);
+      width: min(680px, 100%);
     }
 
     .search {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       width: 100%;
-      height: 46px;
-      padding: 0 16px;
+      height: 48px;
+      padding: 0 12px 0 16px;
       background: #fff;
       border: 1px solid #dfe1e5;
-      border-radius: 24px;
+      border-radius: 26px;
       box-shadow: 0 1px 6px rgba(32, 33, 36, 0.14);
       transition: box-shadow .2s, border-color .2s;
     }
@@ -306,11 +330,65 @@
       cursor: pointer;
     }
 
-    .icon-mic {
-      width: 22px;
-      height: 22px;
-      flex: 0 0 auto;
+    .tool-btn {
+      width: 28px;
+      height: 28px;
+      padding: 2px;
+      border: 0;
+      border-radius: 50%;
+      background: transparent;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       cursor: pointer;
+      flex: 0 0 auto;
+      transition: background .15s;
+    }
+
+    .tool-btn:hover {
+      background: #f1f3f4;
+    }
+
+    .icon-mic, .icon-lens {
+      width: 21px;
+      height: 21px;
+      display: block;
+    }
+
+    /* Blau markierter "KI Suche"-Button in der Suchleiste */
+    .ai-search-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 34px;
+      padding: 0 12px;
+      border: 1px solid #4285f4;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #e8f0fe 0%, #dbeafe 100%);
+      color: #174ea6;
+      font: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      flex: 0 0 auto;
+      box-shadow: 0 1px 4px rgba(66, 133, 244, 0.22);
+      transition: transform .12s, background .15s, box-shadow .15s;
+      white-space: nowrap;
+    }
+
+    .ai-search-pill:hover {
+      background: linear-gradient(135deg, #d2e3fc 0%, #c2dbff 100%);
+      box-shadow: 0 2px 7px rgba(66, 133, 244, 0.32);
+    }
+
+    .ai-search-pill:active {
+      transform: scale(0.97);
+    }
+
+    .ai-search-pill svg {
+      width: 15px;
+      height: 15px;
+      flex: 0 0 auto;
     }
 
     .divider {
@@ -409,30 +487,34 @@
       width: 100%;
       margin-bottom: 28px;
       padding: 20px 22px;
-      background: linear-gradient(155deg, #f2f6ff 0%, #f5f1ff 55%, #eef4ff 100%);
+      background: linear-gradient(155deg, #f1f5ff 0%, #f5f0ff 55%, #eef4ff 100%);
       border: 1px solid #d3e3fd;
       border-radius: 20px;
-      box-shadow: 0 4px 20px rgba(66, 133, 244, 0.08);
+      box-shadow: 0 4px 22px rgba(66, 133, 244, 0.09);
       opacity: 0;
       transform: translateY(10px);
     }
 
-    /* Animierter Gemini-Lichtstreifen oben an der Box */
+    #ai-overview.ai-highlighted {
+      border-color: #4285f4;
+      box-shadow: 0 6px 26px rgba(66, 133, 244, 0.2);
+    }
+
     #ai-overview::before {
       content: "";
       position: absolute;
       top: 0;
       left: 0;
       right: 0;
-      height: 3px;
+      height: 3.5px;
       background: linear-gradient(90deg, #4285f4, #9b72cb, #d96570, #4285f4);
-      background-size: 200% 100%;
-      animation: top-bar-flow 2.4s linear infinite;
+      background-size: 220% 100%;
+      animation: top-bar-flow 2.2s linear infinite;
     }
 
     @keyframes top-bar-flow {
       0% { background-position: 0% 50%; }
-      100% { background-position: 200% 50%; }
+      100% { background-position: 220% 50%; }
     }
 
     #ai-overview.show {
@@ -453,11 +535,12 @@
     }
 
     .gemini-title {
-      color: #1f1f1f;
+      background: linear-gradient(74deg, #1f1f1f 0%, #4285f4 55%, #9b72cb 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
       font-weight: 600;
     }
 
-    /* Realistischer Gemini-4-Spitzen-Stern */
     .sparkle {
       width: 24px;
       height: 24px;
@@ -467,18 +550,18 @@
     }
 
     .sparkle.thinking {
-      animation: gemini-star-think 1.35s cubic-bezier(.4, 0, .2, 1) infinite;
+      animation: gemini-star-think 1.25s cubic-bezier(.4, 0, .2, 1) infinite;
     }
 
     @keyframes gemini-star-think {
-      0%   { transform: rotate(0deg) scale(0.88); filter: drop-shadow(0 0 2px #4285f466); }
-      50%  { transform: rotate(180deg) scale(1.14); filter: drop-shadow(0 0 9px #9b72cbaa); }
-      100% { transform: rotate(360deg) scale(0.88); filter: drop-shadow(0 0 2px #4285f466); }
+      0%   { transform: rotate(0deg) scale(0.88); filter: drop-shadow(0 0 3px #4285f477); }
+      50%  { transform: rotate(180deg) scale(1.16); filter: drop-shadow(0 0 10px #9b72ccbb); }
+      100% { transform: rotate(360deg) scale(0.88); filter: drop-shadow(0 0 3px #4285f477); }
     }
 
     @keyframes gemini-star-pulse {
       0%, 100% { transform: scale(1); filter: drop-shadow(0 0 2px #4285f444); }
-      50%      { transform: scale(1.07); filter: drop-shadow(0 0 6px #9b72cb66); }
+      50%      { transform: scale(1.08); filter: drop-shadow(0 0 7px #9b72cb66); }
     }
 
     .ai-label {
@@ -491,7 +574,6 @@
       font-weight: 500;
     }
 
-    /* Realistischer Gemini Skeleton-Shimmer beim Laden */
     .loading-container {
       display: flex;
       flex-direction: column;
@@ -507,18 +589,18 @@
     .skeleton-line {
       height: 13px;
       border-radius: 7px;
-      background: linear-gradient(90deg, #dde7fc 25%, #f5f8ff 50%, #dde7fc 75%);
-      background-size: 200% 100%;
-      animation: shimmer 1.35s infinite linear;
+      background: linear-gradient(90deg, #dde7fc 20%, #f7f9ff 50%, #dde7fc 80%);
+      background-size: 220% 100%;
+      animation: shimmer 1.25s infinite linear;
     }
 
-    .skeleton-line.w-95 { width: 95%; }
-    .skeleton-line.w-82 { width: 82%; }
-    .skeleton-line.w-64 { width: 64%; }
+    .skeleton-line.w-96 { width: 96%; }
+    .skeleton-line.w-84 { width: 84%; }
+    .skeleton-line.w-66 { width: 66%; }
 
     @keyframes shimmer {
-      0% { background-position: 200% 0; }
-      100% { background-position: -200% 0; }
+      0% { background-position: 220% 0; }
+      100% { background-position: -220% 0; }
     }
 
     #ai-answer {
@@ -532,7 +614,6 @@
       display: block;
     }
 
-    /* Zeilenweises Streaming-Entlangfahren */
     .reveal-line {
       opacity: 0;
       clip-path: inset(0 100% 0 0);
@@ -552,7 +633,6 @@
       }
     }
 
-    /* Quellen-Chips wie bei echter Google AI Overview */
     .ai-sources {
       display: flex;
       flex-wrap: wrap;
@@ -593,7 +673,7 @@
       justify-content: center;
     }
 
-    /* Klassische Suchergebnisse darunter */
+    /* Klassische Suchergebnisse */
     .serp-list {
       display: flex;
       flex-direction: column;
@@ -645,6 +725,105 @@
       font-size: 14px;
       line-height: 1.55;
       margin: 0;
+    }
+
+    /* Sprachsuche-Modal mit Mikrofon-Pegel */
+    #voice-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 6;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(6px);
+    }
+
+    #voice-modal.open {
+      display: flex;
+    }
+
+    .voice-card {
+      width: min(520px, 94vw);
+      padding: 28px 24px 32px;
+      border-radius: 24px;
+      background: #fff;
+      border: 1px solid #dadce0;
+      box-shadow: 0 12px 40px rgba(32, 33, 36, 0.14);
+      text-align: center;
+      position: relative;
+    }
+
+    .voice-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 34px;
+      height: 34px;
+      border: 0;
+      border-radius: 50%;
+      background: #f1f3f4;
+      color: #5f6368;
+      font-size: 20px;
+      cursor: pointer;
+    }
+
+    .voice-status {
+      font-size: 20px;
+      font-weight: 500;
+      color: #202124;
+      margin-bottom: 8px;
+    }
+
+    .voice-sub {
+      font-size: 13px;
+      color: #5f6368;
+      margin-bottom: 24px;
+    }
+
+    .voice-mic-circle {
+      width: 74px;
+      height: 74px;
+      margin: 0 auto 18px;
+      border-radius: 50%;
+      background: #ea4335;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 0 0 rgba(234, 67, 53, 0.35);
+      animation: mic-pulse 1.4s infinite;
+    }
+
+    @keyframes mic-pulse {
+      0%   { box-shadow: 0 0 0 0 rgba(234, 67, 53, 0.35); }
+      70%  { box-shadow: 0 0 0 18px rgba(234, 67, 53, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(234, 67, 53, 0); }
+    }
+
+    .voice-bars {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 34px;
+      margin-bottom: 12px;
+    }
+
+    .voice-bar {
+      width: 6px;
+      height: 10px;
+      border-radius: 99px;
+      background: linear-gradient(180deg, #4285f4, #ea4335);
+      transition: height .08s ease;
+    }
+
+    .voice-transcript {
+      min-height: 24px;
+      font-size: 16px;
+      font-weight: 500;
+      color: #1a73e8;
     }
 
     /* Footer */
@@ -732,7 +911,7 @@
       }
       .results-tabs {
         padding-left: 16px;
-        gap: 16px;
+        gap: 12px;
         overflow-x: auto;
       }
       #results-view {
@@ -777,12 +956,33 @@
           <input id="results-query" type="text" placeholder="Suchbegriff eingeben …" autocomplete="off" enterkeyhint="search">
           <button class="clear-btn" id="results-clear" type="button" aria-label="Suche löschen">×</button>
           <span class="divider"></span>
-          <svg class="icon-mic" viewBox="0 0 24 24" aria-hidden="true">
-            <path fill="#4285f4" d="m12 15c1.66 0 3-1.31 3-2.97v-7.02c0-1.66-1.34-3.01-3-3.01s-3 1.34-3 3.01v7.02c0 1.66 1.34 2.97 3 2.97z"/>
-            <path fill="#34a853" d="m11 18.08h2v3.92h-2z"/>
-            <path fill="#fbbc05" d="m7.05 16.87c-1.27-1.33-2.05-2.83-2.05-4.87h2c0 1.45 0.56 2.42 1.47 3.38v0.32l-1.15 1.18z"/>
-            <path fill="#ea4335" d="m12 16.93a4.97 5.25 0 0 1 -3.54 -1.55l-1.41 1.49c1.26 1.34 3.02 2.13 4.95 2.13 3.87 0 6.99-2.92 6.99-7h-1.99c0 2.92-2.24 4.93-5 4.93z"/>
-          </svg>
+
+          <button class="tool-btn voice-trigger" type="button" title="Nach Sprache suchen" aria-label="Nach Sprache suchen">
+            <svg class="icon-mic" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="#4285f4" d="m12 15c1.66 0 3-1.31 3-2.97v-7.02c0-1.66-1.34-3.01-3-3.01s-3 1.34-3 3.01v7.02c0 1.66 1.34 2.97 3 2.97z"/>
+              <path fill="#34a853" d="m11 18.08h2v3.92h-2z"/>
+              <path fill="#fbbc05" d="m7.05 16.87c-1.27-1.33-2.05-2.83-2.05-4.87h2c0 1.45 0.56 2.42 1.47 3.38v0.32l-1.15 1.18z"/>
+              <path fill="#ea4335" d="m12 16.93a4.97 5.25 0 0 1 -3.54 -1.55l-1.41 1.49c1.26 1.34 3.02 2.13 4.95 2.13 3.87 0 6.99-2.92 6.99-7h-1.99c0 2.92-2.24 4.93-5 4.93z"/>
+            </svg>
+          </button>
+
+          <button class="tool-btn lens-trigger" type="button" title="Nach Bild suchen" aria-label="Nach Bild suchen">
+            <svg class="icon-lens" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="#4285f4" d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z"/>
+              <path fill="#ea4335" d="M8.5 4h7l1.8 2H20a2 2 0 0 1 2 2v3h-2V8h-3.3l-1.8-2H9.1L7.3 8H4v4H2V8a2 2 0 0 1 2-2h2.4L8.2 4h.3z"/>
+              <path fill="#fbbc05" d="M2 15h2v3h3v2H4a2 2 0 0 1-2-2v-3z"/>
+              <path fill="#34a853" d="M19.5 20.5a2 2 0 0 0 2-2v-3h-2v3h-3v2h3z"/>
+            </svg>
+          </button>
+
+          <!-- Blau markierter KI Suche Button -->
+          <button class="ai-search-pill ai-mode-btn" type="button" title="KI-Suche mit Gemini starten">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="#174ea6" d="M12 2l2.2 6.8L21 11l-6.8 2.2L12 20l-2.2-6.8L3 11l6.8-2.2L12 2z"/>
+            </svg>
+            <span>KI Suche</span>
+          </button>
+
           <svg class="icon-search blue" id="results-search-icon" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
           </svg>
@@ -809,11 +1009,11 @@
     </div>
 
     <div class="results-tabs" id="results-tabs">
-      <div class="tab active">Alle</div>
-      <div class="tab">Bilder</div>
-      <div class="tab">Videos</div>
-      <div class="tab">News</div>
-      <div class="tab">Shopping</div>
+      <div class="tab ai-tab active" data-tab="ai">✦ KI Suche</div>
+      <div class="tab" data-tab="all">Alle</div>
+      <div class="tab" data-tab="images">Bilder</div>
+      <div class="tab" data-tab="videos">Videos</div>
+      <div class="tab" data-tab="news">News</div>
     </div>
   </header>
 
@@ -833,12 +1033,31 @@
 
         <button class="clear-btn" id="home-clear" type="button" aria-label="Suche löschen">×</button>
 
-        <svg class="icon-mic" viewBox="0 0 24 24" aria-hidden="true">
-          <path fill="#4285f4" d="m12 15c1.66 0 3-1.31 3-2.97v-7.02c0-1.66-1.34-3.01-3-3.01s-3 1.34-3 3.01v7.02c0 1.66 1.34 2.97 3 2.97z"/>
-          <path fill="#34a853" d="m11 18.08h2v3.92h-2z"/>
-          <path fill="#fbbc05" d="m7.05 16.87c-1.27-1.33-2.05-2.83-2.05-4.87h2c0 1.45 0.56 2.42 1.47 3.38v0.32l-1.15 1.18z"/>
-          <path fill="#ea4335" d="m12 16.93a4.97 5.25 0 0 1 -3.54 -1.55l-1.41 1.49c1.26 1.34 3.02 2.13 4.95 2.13 3.87 0 6.99-2.92 6.99-7h-1.99c0 2.92-2.24 4.93-5 4.93z"/>
-        </svg>
+        <button class="tool-btn voice-trigger" type="button" title="Nach Sprache suchen" aria-label="Nach Sprache suchen">
+          <svg class="icon-mic" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#4285f4" d="m12 15c1.66 0 3-1.31 3-2.97v-7.02c0-1.66-1.34-3.01-3-3.01s-3 1.34-3 3.01v7.02c0 1.66 1.34 2.97 3 2.97z"/>
+            <path fill="#34a853" d="m11 18.08h2v3.92h-2z"/>
+            <path fill="#fbbc05" d="m7.05 16.87c-1.27-1.33-2.05-2.83-2.05-4.87h2c0 1.45 0.56 2.42 1.47 3.38v0.32l-1.15 1.18z"/>
+            <path fill="#ea4335" d="m12 16.93a4.97 5.25 0 0 1 -3.54 -1.55l-1.41 1.49c1.26 1.34 3.02 2.13 4.95 2.13 3.87 0 6.99-2.92 6.99-7h-1.99c0 2.92-2.24 4.93-5 4.93z"/>
+          </svg>
+        </button>
+
+        <button class="tool-btn lens-trigger" type="button" title="Nach Bild suchen" aria-label="Nach Bild suchen">
+          <svg class="icon-lens" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#4285f4" d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z"/>
+            <path fill="#ea4335" d="M8.5 4h7l1.8 2H20a2 2 0 0 1 2 2v3h-2V8h-3.3l-1.8-2H9.1L7.3 8H4v4H2V8a2 2 0 0 1 2-2h2.4L8.2 4h.3z"/>
+            <path fill="#fbbc05" d="M2 15h2v3h3v2H4a2 2 0 0 1-2-2v-3z"/>
+            <path fill="#34a853" d="M19.5 20.5a2 2 0 0 0 2-2v-3h-2v3h-3v2h3z"/>
+          </svg>
+        </button>
+
+        <!-- Blau markierter KI Suche Button -->
+        <button class="ai-search-pill ai-mode-btn" type="button" title="KI-Suche mit Gemini starten">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#174ea6" d="M12 2l2.2 6.8L21 11l-6.8 2.2L12 20l-2.2-6.8L3 11l6.8-2.2L12 2z"/>
+          </svg>
+          <span>KI Suche</span>
+        </button>
       </label>
 
       <div class="suggestions" id="home-suggestions"></div>
@@ -855,7 +1074,7 @@
     <div class="stats-line" id="stats-line">Ungefähr 14.800.000 Ergebnisse (0,31 Sekunden)</div>
 
     <!-- Gemini KI-Übersicht ganz oben -->
-    <section id="ai-overview">
+    <section id="ai-overview" class="ai-highlighted">
       <div class="ai-heading">
         <svg class="sparkle thinking" id="gemini-sparkle" viewBox="0 0 24 24" aria-hidden="true">
           <defs>
@@ -870,28 +1089,51 @@
           <path fill="url(#sparkle-gradient)"
             d="M19 15.5c.3 2 1.1 2.8 3.1 3.1-2 .3-2.8 1.1-3.1 3.1-.3-2-1.1-2.8-3.1-3.1 2-.3 2.8-1.1 3.1-3.1z"/>
         </svg>
-        <span class="gemini-title">Übersicht mit KI</span>
-        <span class="ai-label">Gemini</span>
+        <span class="gemini-title">Gemini • KI Suche</span>
+        <span class="ai-label">KI-Modus</span>
       </div>
 
-      <!-- Realistischer Gemini Skeleton-Shimmer -->
       <div class="loading-container" id="loading-container">
         <div class="status-text" id="loading-status">Quellen im Web werden durchsucht …</div>
-        <div class="skeleton-line w-95"></div>
-        <div class="skeleton-line w-82"></div>
-        <div class="skeleton-line w-64"></div>
+        <div class="skeleton-line w-96"></div>
+        <div class="skeleton-line w-84"></div>
+        <div class="skeleton-line w-66"></div>
       </div>
 
       <div id="ai-answer"></div>
     </section>
 
-    <!-- Klassische Suchergebnisse darunter -->
     <div class="serp-list" id="serp-list"></div>
   </main>
 
+  <!-- ================= SPRACHSUCHE-MODAL ================= -->
+  <div id="voice-modal" role="dialog" aria-modal="true" aria-label="Sprachsuche">
+    <div class="voice-card">
+      <button class="voice-close" id="voice-close" type="button" aria-label="Schließen">×</button>
+      <div class="voice-status" id="voice-status">Ich höre zu …</div>
+      <div class="voice-sub" id="voice-sub">Mikrofon wird aktiviert und Sprache simuliert</div>
+
+      <div class="voice-mic-circle">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="#fff">
+          <path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.93V21h2v-3.07A7 7 0 0 0 19 11z"/>
+        </svg>
+      </div>
+
+      <div class="voice-bars" id="voice-bars">
+        <div class="voice-bar"></div>
+        <div class="voice-bar"></div>
+        <div class="voice-bar"></div>
+        <div class="voice-bar"></div>
+        <div class="voice-bar"></div>
+      </div>
+
+      <div class="voice-transcript" id="voice-transcript"></div>
+    </div>
+  </div>
+
   <footer>
     <span>Deutschland</span>
-    <span>Gurgle Suche • KI-Funktionen</span>
+    <span>Gurgle Suche • Gemini KI-Suche</span>
   </footer>
 
   <!-- ================= OVERLAY ================= -->
@@ -918,7 +1160,15 @@
     const resultsInput = document.getElementById("results-query");
     const homeClear = document.getElementById("home-clear");
     const resultsClear = document.getElementById("results-clear");
+    const voiceModal = document.getElementById("voice-modal");
+    const voiceStatus = document.getElementById("voice-status");
+    const voiceSub = document.getElementById("voice-sub");
+    const voiceTranscript = document.getElementById("voice-transcript");
+    const voiceBars = document.querySelectorAll(".voice-bar");
     let runId = 0;
+    let voiceSessionId = 0;
+    let activeMicStream = null;
+    let barInterval = null;
 
     function escapeHtml(str) {
       const div = document.createElement("div");
@@ -943,15 +1193,16 @@
       resultsInput.focus();
     });
 
-    // Tab-Umschaltung auf der Ergebnisseite
     document.querySelectorAll("#results-tabs .tab").forEach(tab => {
       tab.addEventListener("click", () => {
         document.querySelectorAll("#results-tabs .tab").forEach(t => t.classList.remove("active"));
         tab.classList.add("active");
+        if (tab.dataset.tab === "ai") {
+          startSearch(null, null, 0, true);
+        }
       });
     });
 
-    // Autocomplete inkl. Tastatur-Pfeiltasten
     function bindAutocomplete(inputEl, wrapperEl, listEl) {
       let timer = null;
       let activeIndex = -1;
@@ -1056,6 +1307,102 @@
       document.getElementById("results-suggestions")
     );
 
+    // ================= SPRACHSUCHE MIT MIKROFONZUGRIFF + SIMULATION =================
+    function stopVoiceSession() {
+      voiceSessionId++;
+      clearInterval(barInterval);
+      if (activeMicStream) {
+        activeMicStream.getTracks().forEach(track => track.stop());
+        activeMicStream = null;
+      }
+      voiceModal.classList.remove("open");
+    }
+
+    async function openVoiceSearch() {
+      stopVoiceSession();
+      const session = ++voiceSessionId;
+
+      voiceModal.classList.add("open");
+      voiceStatus.textContent = "Mikrofon wird angefragt …";
+      voiceSub.textContent = "Bitte erlaube den Zugriff, falls gefragt";
+      voiceTranscript.textContent = "";
+
+      barInterval = setInterval(() => {
+        voiceBars.forEach(bar => {
+          bar.style.height = `${Math.floor(Math.random() * 24) + 8}px`;
+        });
+      }, 95);
+
+      try {
+        if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+          activeMicStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          if (session !== voiceSessionId) {
+            stopVoiceSession();
+            return;
+          }
+          voiceStatus.textContent = "Ich höre zu …";
+          voiceSub.textContent = "Mikrofon aktiv — Spracherkennung wird simuliert";
+        } else {
+          voiceStatus.textContent = "Ich höre zu …";
+          voiceSub.textContent = "Sprachsimulation aktiv";
+        }
+      } catch {
+        if (session !== voiceSessionId) return;
+        voiceStatus.textContent = "Ich höre zu …";
+        voiceSub.textContent = "Kein Mikrofonzugriff — Sprache wird trotzdem simuliert";
+      }
+
+      const simulatedPhrases = [
+        "Warum ist der Himmel blau",
+        "Wann wurde das Internet erfunden",
+        "Wie tief ist der Marianengraben",
+        "Was ist ein Schwarzes Loch"
+      ];
+      const chosen = simulatedPhrases[Math.floor(Math.random() * simulatedPhrases.length)];
+      const words = chosen.split(" ");
+
+      for (let i = 0; i < words.length; i++) {
+        await new Promise(r => setTimeout(r, 320));
+        if (session !== voiceSessionId) return;
+        voiceTranscript.textContent = words.slice(0, i + 1).join(" ");
+      }
+
+      await new Promise(r => setTimeout(r, 550));
+      if (session !== voiceSessionId) return;
+
+      stopVoiceSession();
+      startSearch(chosen, null, 0, true);
+    }
+
+    document.querySelectorAll(".voice-trigger").forEach(btn => {
+      btn.addEventListener("click", openVoiceSearch);
+    });
+
+    document.getElementById("voice-close").addEventListener("click", stopVoiceSession);
+
+    document.querySelectorAll(".lens-trigger").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const current = (document.body.classList.contains("is-results") ? resultsInput.value : homeInput.value).trim();
+        startSearch(current || "Google Lens Bildsuche", [
+          `<strong>Visuelle Analyse mit Google Lens & Gemini:</strong>`,
+          `Das erkannte Motiv wird mit Millionen Bildquellen im Web abgeglichen.`,
+          `<em>Einen Moment — das Ergebnis wird geladen …</em>`
+        ], 0, true);
+      });
+    });
+
+    // Blau markierter "KI Suche"-Button
+    document.querySelectorAll(".ai-mode-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const current = (document.body.classList.contains("is-results") ? resultsInput.value : homeInput.value).trim();
+        startSearch(current || "Gemini KI Suche", [
+          `<strong>Gemini KI-Suche aktiv für „${escapeHtml(current || "deine Anfrage")}“:</strong>`,
+          `Mehrere Teilfragen werden parallel ausgewertet und zu einer direkten Antwort verdichtet.`,
+          `<em>Einen Moment — ich zeige dir gleich mehr …</em>`
+        ], 0, true);
+      });
+    });
+
     function renderAnimatedLines(lines, term) {
       const answer = document.getElementById("ai-answer");
       answer.innerHTML = "";
@@ -1068,14 +1415,13 @@
         answer.appendChild(lineEl);
       });
 
-      // Quellen-Chips am Ende der KI-Antwort einblenden
       const sourcesEl = document.createElement("div");
       sourcesEl.className = "ai-sources";
       sourcesEl.style.animationDelay = `${lines.length * 0.42}s`;
       const label = escapeHtml(term || "Gurgle Wissen");
       sourcesEl.innerHTML = `
         <span class="source-chip"><span class="source-dot">W</span> Wikipedia • ${label}</span>
-        <span class="source-chip"><span class="source-dot">G</span> Gurgle Wissensdatenbank</span>
+        <span class="source-chip"><span class="source-dot">G</span> Gurgle KI-Suche</span>
       `;
       answer.appendChild(sourcesEl);
     }
@@ -1122,11 +1468,10 @@
       `;
     }
 
-    function startSearch(forcedTerm = null, customLines = null, extraReadTime = 0) {
+    function startSearch(forcedTerm = null, customLines = null, extraReadTime = 0, highlightAi = false) {
       hideHomeSug();
       hideResultsSug();
 
-      // Bildschirmtastatur sofort ausblenden
       homeInput.blur();
       resultsInput.blur();
       if (document.activeElement instanceof HTMLElement) {
@@ -1142,7 +1487,6 @@
       resultsInput.value = term;
       syncClearButtons();
 
-      // Wechsel auf die Gurgle-Ergebnisseite
       document.body.classList.add("is-results");
       window.scrollTo({ top: 0, behavior: "instant" });
       renderSerpResults(term);
@@ -1154,6 +1498,7 @@
       const sparkle = document.getElementById("gemini-sparkle");
       const answer = document.getElementById("ai-answer");
 
+      overview.classList.toggle("ai-highlighted", highlightAi);
       overview.classList.remove("show");
       answer.classList.remove("show");
       loadingContainer.style.display = "flex";
@@ -1235,25 +1580,23 @@
           `<strong>Zufallsfakt zu „${escapeHtml(title)}“:</strong>`,
           ...twoSentences,
           `<em>Mehr Details werden geladen …</em>`
-        ], 1400);
+        ], 1400, true);
       } catch {
         const pick = fallbackFacts[Math.floor(Math.random() * fallbackFacts.length)];
         startSearch(pick.title, [
           `<strong>Zufallsfakt zu „${escapeHtml(pick.title)}“:</strong>`,
           ...pick.sentences.map(s => escapeHtml(s)),
           `<em>Mehr Details werden geladen …</em>`
-        ], 1400);
+        ], 1400, true);
       }
     }
 
-    // Events Startseite
     document.getElementById("search-button")
       .addEventListener("click", () => startSearch());
 
     document.getElementById("surprise-button")
       .addEventListener("click", startRandomFact);
 
-    // Events Ergebnisseite
     document.getElementById("results-search-icon")
       .addEventListener("click", () => startSearch());
 
