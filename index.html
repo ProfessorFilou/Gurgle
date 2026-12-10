@@ -16,7 +16,7 @@
       margin: 0;
       min-height: 100vh;
       color: #202124;
-      background: #fff;
+      background: #ffffff;
       font-family: "Google Sans Flex", Arial, sans-serif;
       display: flex;
       flex-direction: column;
@@ -62,65 +62,34 @@
     .apps-btn svg {
       width: 22px;
       height: 22px;
-      fill: #5f6368;
+      fill: #3c4043;
     }
 
-    /* Verfeinertes Konto-Avatar-Logo mit 4-Farben-Ring */
-    .avatar-ring {
-      position: relative;
+    /* Einzelner Buchstabe "G" mit dem echten Google 4-Farben-Gradient */
+    .g-badge {
       width: 40px;
       height: 40px;
       border-radius: 50%;
-      padding: 2.5px;
-      background: conic-gradient(
-        from -35deg,
-        #ea4335 0deg 85deg,
-        #4285f4 85deg 205deg,
-        #34a853 205deg 295deg,
-        #fbbc05 295deg 360deg
-      );
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.14);
+      background: #ffffff;
+      border: 1px solid #e8eaed;
+      box-shadow: 0 1px 4px rgba(32, 33, 36, 0.14);
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      transition: transform .15s ease, box-shadow .15s ease;
       flex: 0 0 auto;
+      transition: transform .15s ease, box-shadow .15s ease;
     }
 
-    .avatar-ring:hover {
-      transform: scale(1.03);
-      box-shadow: 0 0 0 4px #f1f3f4, 0 2px 5px rgba(0, 0, 0, 0.16);
+    .g-badge:hover {
+      transform: scale(1.04);
+      box-shadow: 0 0 0 4px #f1f3f4, 0 2px 6px rgba(32, 33, 36, 0.16);
     }
 
-    .avatar-inner {
-      width: 100%;
-      height: 100%;
-      border-radius: 50%;
-      background: #fff;
-      padding: 2px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .avatar-core {
-      width: 100%;
-      height: 100%;
-      border-radius: 50%;
-      background: linear-gradient(160deg, #2b7de9 0%, #1757b8 100%);
-      color: #fff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-    }
-
-    .avatar-core svg {
-      width: 21px;
-      height: 21px;
-      fill: #ffffff;
-      transform: translateY(2.5px);
+    .g-badge svg {
+      width: 24px;
+      height: 24px;
+      display: block;
     }
 
     /* ================= GURGLE-WORTMARKE (NORMALES "e") ================= */
@@ -158,7 +127,7 @@
     .results-header {
       display: none;
       border-bottom: 1px solid #ebebeb;
-      background: #fff;
+      background: #ffffff;
       position: sticky;
       top: 0;
       z-index: 3;
@@ -237,7 +206,7 @@
       width: 100%;
       height: 46px;
       padding: 0 16px;
-      background: #fff;
+      background: #ffffff;
       border: 1px solid #dfe1e5;
       border-radius: 24px;
       box-shadow: 0 1px 6px rgba(32, 33, 36, 0.14);
@@ -356,7 +325,7 @@
       left: 0;
       right: 0;
       z-index: 4;
-      background: #fff;
+      background: #ffffff;
       border-top: 1px solid #e8eaed;
       border-bottom-left-radius: 24px;
       border-bottom-right-radius: 24px;
@@ -449,6 +418,7 @@
       display: none;
       padding: 16px 24px 60px 144px;
       max-width: 820px;
+      background: #ffffff;
     }
 
     body.is-results #results-view {
@@ -458,48 +428,23 @@
     .stats-line {
       color: #70757a;
       font-size: 13px;
-      margin-bottom: 16px;
+      margin-bottom: 18px;
     }
 
-    /* Google AI Overview / Gemini Zusammenfassung */
+    /* Echter Google "Übersicht mit KI"-Stil auf WEIßEM Hintergrund */
     #ai-overview {
       position: relative;
-      overflow: hidden;
       width: 100%;
-      margin-bottom: 28px;
-      padding: 20px 22px;
-      background: linear-gradient(155deg, #f3f7ff 0%, #f6f4ff 55%, #eef5ff 100%);
-      border: 1px solid #d3e3fd;
-      border-radius: 20px;
-      box-shadow: 0 6px 24px rgba(66, 133, 244, 0.08);
+      margin-bottom: 26px;
+      padding: 0 0 22px 0;
+      background: #ffffff;
+      border-bottom: 1px solid #e8eaed;
       opacity: 0;
-      transform: translateY(10px);
-    }
-
-    #ai-overview::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 3.5px;
-      background: linear-gradient(90deg, #4285f4, #669df6, #9b72cb, #34a853, #4285f4);
-      background-size: 220% 100%;
-      animation: top-bar-flow 2s linear infinite;
-    }
-
-    #ai-overview.done::before {
-      opacity: 0.4;
-      animation-duration: 6s;
-    }
-
-    @keyframes top-bar-flow {
-      0% { background-position: 0% 50%; }
-      100% { background-position: 220% 50%; }
+      transform: translateY(6px);
     }
 
     #ai-overview.show {
-      animation: card-in .42s ease forwards;
+      animation: card-in .35s ease forwards;
     }
 
     @keyframes card-in {
@@ -512,147 +457,132 @@
       gap: 10px;
       margin-bottom: 14px;
       font-size: 16px;
-      font-weight: 600;
+      font-weight: 500;
+      color: #1f1f1f;
     }
 
     .gemini-title {
       color: #1f1f1f;
-      font-weight: 600;
+      font-weight: 500;
+      letter-spacing: -0.1px;
     }
 
-    #ai-overview:not(.done) .gemini-title {
-      background: linear-gradient(90deg, #1a73e8 0%, #4285f4 50%, #9b72cb 100%);
-      background-size: 200% auto;
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      animation: gemini-text-shift 1.7s linear infinite;
-    }
-
-    @keyframes gemini-text-shift {
-      0% { background-position: 0% 50%; }
-      100% { background-position: 200% 50%; }
-    }
-
+    /* Echtes 4-Farben-Gemini-Sparkle */
     .sparkle {
       width: 24px;
       height: 24px;
+      flex: 0 0 auto;
       overflow: visible;
       transform-origin: 12px 12px;
-      animation: gemini-star-pulse 2.4s cubic-bezier(.4, 0, .2, 1) infinite;
+      transition: transform .3s ease;
     }
 
     .sparkle.thinking {
-      animation: gemini-star-think 1.3s cubic-bezier(.4, 0, .2, 1) infinite;
+      animation: gemini-star-spin 1.35s cubic-bezier(.4, 0, .2, 1) infinite;
     }
 
-    @keyframes gemini-star-think {
-      0%   { transform: rotate(0deg) scale(0.9); filter: drop-shadow(0 0 3px rgba(66, 133, 244, 0.55)); }
-      50%  { transform: rotate(180deg) scale(1.14); filter: drop-shadow(0 0 10px rgba(66, 133, 244, 0.75)); }
-      100% { transform: rotate(360deg) scale(0.9); filter: drop-shadow(0 0 3px rgba(66, 133, 244, 0.55)); }
+    @keyframes gemini-star-spin {
+      0%   { transform: rotate(0deg) scale(0.92); }
+      50%  { transform: rotate(180deg) scale(1.12); }
+      100% { transform: rotate(360deg) scale(0.92); }
     }
 
-    @keyframes gemini-star-pulse {
-      0%, 100% { transform: scale(1); filter: drop-shadow(0 0 2px rgba(66, 133, 244, 0.35)); }
-      50%      { transform: scale(1.06); filter: drop-shadow(0 0 6px rgba(66, 133, 244, 0.5)); }
-    }
-
-    .ai-label {
-      margin-left: auto;
-      padding: 3px 10px;
-      border-radius: 12px;
-      background: #e8f0fe;
-      color: #1967d2;
-      font-size: 11px;
-      font-weight: 500;
-    }
-
-    /* Blaue Lade-Linien während des Generierens */
+    /* Blaue Lade-Linien auf weißem Grund (echter AI-Overview-Ladeeffekt) */
     .loading-container {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 11px;
+      padding: 2px 0 6px;
     }
 
     .status-text {
       font-size: 13px;
-      color: #1967d2;
+      color: #1a73e8;
       font-weight: 500;
       margin-bottom: 2px;
     }
 
     .blue-line {
-      height: 12px;
+      height: 13px;
       border-radius: 6px;
-      background: linear-gradient(90deg, rgba(66, 133, 244, 0.14) 20%, rgba(66, 133, 244, 0.38) 50%, rgba(66, 133, 244, 0.14) 80%);
+      background: linear-gradient(
+        90deg,
+        #e8f0fe 0%,
+        #a8c7fa 35%,
+        #d2e3fc 65%,
+        #e8f0fe 100%
+      );
       background-size: 200% 100%;
-      animation: blue-wave 1.15s infinite linear;
+      animation: blue-shimmer 1.2s infinite linear;
     }
 
     .blue-line.w-96 { width: 96%; }
-    .blue-line.w-84 { width: 84%; }
-    .blue-line.w-66 { width: 66%; }
+    .blue-line.w-86 { width: 86%; }
+    .blue-line.w-68 { width: 68%; }
 
-    @keyframes blue-wave {
-      0% { background-position: 200% 0; }
+    @keyframes blue-shimmer {
+      0%   { background-position: 200% 0; }
       100% { background-position: -200% 0; }
     }
 
+    /* Generierter Text auf weißem Hintergrund */
     #ai-answer {
       display: none;
       color: #1f1f1f;
-      font-size: 15px;
-      line-height: 1.7;
+      font-size: 16px;
+      line-height: 1.72;
+      background: #ffffff;
     }
 
     #ai-answer.show {
       display: block;
     }
 
-    /* Zeilenweises Einblenden & blaue Markierungen */
+    /* Zeilen gleiten sanft von links nach rechts ein */
     .reveal-line {
       opacity: 0;
       clip-path: inset(0 100% 0 0);
-      transform: translateY(4px);
-      animation: line-wipe .8s cubic-bezier(.22, .61, .36, 1) forwards;
+      animation: text-stream .75s cubic-bezier(.22, .61, .36, 1) forwards;
     }
 
     .reveal-line + .reveal-line {
-      margin-top: 8px;
+      margin-top: 10px;
     }
 
-    @keyframes line-wipe {
+    @keyframes text-stream {
       to {
         opacity: 1;
         clip-path: inset(0 0 0 0);
-        transform: translateY(0);
       }
     }
 
-    .blue-mark {
-      background: linear-gradient(90deg, rgba(66, 133, 244, 0.16), rgba(138, 180, 248, 0.24));
-      color: #174ea6;
-      padding: 1px 6px;
-      border-radius: 6px;
+    /* Echter blauer Textmarker-Effekt wie im normalen Gemini / AI Overview */
+    .blue-marker {
+      color: #1f1f1f;
+      padding: 2px 5px;
+      border-radius: 4px;
       box-decoration-break: clone;
       -webkit-box-decoration-break: clone;
-      animation: highlight-pop .55s ease forwards;
+      background-image: linear-gradient(90deg, #d2e3fc, #d2e3fc);
+      background-repeat: no-repeat;
+      background-size: 0% 100%;
+      background-position: 0 50%;
+      animation: marker-sweep .65s cubic-bezier(.25, .8, .25, 1) forwards;
     }
 
-    @keyframes highlight-pop {
-      from { background-color: rgba(66, 133, 244, 0.36); }
-      to { background-color: rgba(66, 133, 244, 0.16); }
+    @keyframes marker-sweep {
+      0%   { background-size: 0% 100%; }
+      100% { background-size: 100% 100%; }
     }
 
-    /* Quellen-Chips: blau vor Klick, grau nach Klick (wie bei Google AI Overviews) */
+    /* Quellen-Badges rechts neben Text / unten */
     .ai-sources {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-top: 14px;
-      padding-top: 12px;
-      border-top: 1px solid #dce6fb;
+      margin-top: 16px;
       opacity: 0;
-      animation: fade-sources .5s ease forwards;
+      animation: fade-sources .45s ease forwards;
     }
 
     @keyframes fade-sources {
@@ -663,35 +593,38 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 5px 11px;
+      padding: 5px 12px;
       border-radius: 16px;
       background: #e8f0fe;
-      border: 1px solid #c2d7fa;
+      border: 1px solid transparent;
+      font-family: inherit;
       font-size: 12px;
-      color: #174ea6;
+      color: #1967d2;
       font-weight: 500;
       cursor: pointer;
-      transition: background .2s, border-color .2s, color .2s;
+      transition: background .2s, color .2s;
+    }
+
+    .source-chip:hover {
+      background: #d2e3fc;
     }
 
     .source-chip.visited {
       background: #f1f3f4;
-      border-color: #dadce0;
       color: #5f6368;
     }
 
     .source-dot {
-      width: 14px;
-      height: 14px;
+      width: 15px;
+      height: 15px;
       border-radius: 50%;
       background: #1a73e8;
-      color: #fff;
+      color: #ffffff;
       font-size: 10px;
       font-weight: 700;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      transition: background .2s;
     }
 
     .source-chip.visited .source-dot {
@@ -857,14 +790,20 @@
         <path d="M6 8c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm6 12c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm-6 0c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0-6c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm6 0c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm4-8c0 1.1.9 2 2 2s2-.9 2-2-.9-2-2-2-2 .9-2 2zm-4 2c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm6 6c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 6c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2z"/>
       </svg>
     </div>
-    <div class="avatar-ring" title="Gurgle-Konto">
-      <div class="avatar-inner">
-        <div class="avatar-core">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M12 12.2c2.85 0 5.1-2.25 5.1-5.1S14.85 2 12 2 6.9 4.25 6.9 7.1s2.25 5.1 5.1 5.1zm0 2.55c-3.4 0-10.2 1.7-10.2 5.1V22h20.4v-2.15c0-3.4-6.8-5.1-10.2-5.1z"/>
-          </svg>
-        </div>
-      </div>
+
+    <!-- Echtes Google Gradient-"G" Icon (nur der Buchstabe G mit 4-Farben-Verlauf) -->
+    <div class="g-badge" title="Gurgle" aria-label="Gurgle G">
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <defs>
+          <linearGradient id="google-g-grad-home" x1="8" y1="6" x2="40" y2="42" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#ea4335"/>
+            <stop offset="32%" stop-color="#fbbc05"/>
+            <stop offset="64%" stop-color="#34a853"/>
+            <stop offset="100%" stop-color="#4285f4"/>
+          </linearGradient>
+        </defs>
+        <path fill="url(#google-g-grad-home)" d="M43.61 20.08H42V20H24v8h11.3c-1.65 4.66-6.08 8-11.3 8-6.63 0-12-5.37-12-12s5.37-12 12-12c3.06 0 5.84 1.15 7.96 3.04l5.66-5.66C34.05 6.05 29.27 4 24 4 12.95 4 4 12.95 4 24s8.95 20 20 20 20-8.95 20-20c0-1.34-.14-2.65-.39-3.92z"/>
+      </svg>
     </div>
   </header>
 
@@ -901,14 +840,19 @@
             <path d="M6 8c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm6 12c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm-6 0c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0-6c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm6 0c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm4-8c0 1.1.9 2 2 2s2-.9 2-2-.9-2-2-2-2 .9-2 2zm-4 2c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm6 6c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 6c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2z"/>
           </svg>
         </div>
-        <div class="avatar-ring" title="Gurgle-Konto">
-          <div class="avatar-inner">
-            <div class="avatar-core">
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M12 12.2c2.85 0 5.1-2.25 5.1-5.1S14.85 2 12 2 6.9 4.25 6.9 7.1s2.25 5.1 5.1 5.1zm0 2.55c-3.4 0-10.2 1.7-10.2 5.1V22h20.4v-2.15c0-3.4-6.8-5.1-10.2-5.1z"/>
-              </svg>
-            </div>
-          </div>
+
+        <div class="g-badge" title="Gurgle" aria-label="Gurgle G">
+          <svg viewBox="0 0 48 48" aria-hidden="true">
+            <defs>
+              <linearGradient id="google-g-grad-res" x1="8" y1="6" x2="40" y2="42" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#ea4335"/>
+                <stop offset="32%" stop-color="#fbbc05"/>
+                <stop offset="64%" stop-color="#34a853"/>
+                <stop offset="100%" stop-color="#4285f4"/>
+              </linearGradient>
+            </defs>
+            <path fill="url(#google-g-grad-res)" d="M43.61 20.08H42V20H24v8h11.3c-1.65 4.66-6.08 8-11.3 8-6.63 0-12-5.37-12-12s5.37-12 12-12c3.06 0 5.84 1.15 7.96 3.04l5.66-5.66C34.05 6.05 29.27 4 24 4 12.95 4 4 12.95 4 24s8.95 20 20 20 20-8.95 20-20c0-1.34-.14-2.65-.39-3.92z"/>
+          </svg>
         </div>
       </div>
     </div>
@@ -966,32 +910,34 @@
   <main id="results-view">
     <div class="stats-line" id="stats-line">Ungefähr 14.800.000 Ergebnisse (0,31 Sekunden)</div>
 
+    <!-- Übersicht mit KI auf sauberem WEISSEM Hintergrund mit blauem Textmarker -->
     <section id="ai-overview">
       <div class="ai-heading">
-        <svg class="sparkle thinking" id="gemini-sparkle" viewBox="0 0 24 24" aria-hidden="true">
+        <!-- Echtes 4-Farben-Gemini-Logo (abgerundeter 4-Zack-Stern mit Google-Verlauf) -->
+        <svg class="sparkle thinking" id="gemini-sparkle" viewBox="0 0 28 28" aria-hidden="true">
           <defs>
-            <linearGradient id="sparkle-gradient" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#4285f4"/>
-              <stop offset="50%" stop-color="#9b72cb"/>
-              <stop offset="100%" stop-color="#d96570"/>
+            <linearGradient id="gemini-4color-grad" x1="2" y1="2" x2="26" y2="26" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#ea4335"/>
+              <stop offset="30%" stop-color="#fbbc05"/>
+              <stop offset="62%" stop-color="#34a853"/>
+              <stop offset="100%" stop-color="#4285f4"/>
             </linearGradient>
           </defs>
-          <path fill="url(#sparkle-gradient)"
-            d="M12 1.8c.8 5.4 2.8 7.4 8.2 8.2-5.4.8-7.4 2.8-8.2 8.2-.8-5.4-2.8-7.4-8.2-8.2 5.4-.8 7.4-2.8 8.2-8.2z"/>
-          <path fill="url(#sparkle-gradient)"
-            d="M19 15.5c.3 2 1.1 2.8 3.1 3.1-2 .3-2.8 1.1-3.1 3.1-.3-2-1.1-2.8-3.1-3.1 2-.3 2.8-1.1 3.1-3.1z"/>
+          <path fill="url(#gemini-4color-grad)"
+            d="M14 2c.35 6.85 5.15 11.65 12 12-6.85.35-11.65 5.15-12 12-.35-6.85-5.15-11.65-12-12 6.85-.35 11.65-5.15 12-12z"/>
         </svg>
         <span class="gemini-title">Übersicht mit KI</span>
-        <span class="ai-label">Gemini</span>
       </div>
 
+      <!-- Blaue Ladebalken auf weißem Hintergrund -->
       <div class="loading-container" id="loading-container">
         <div class="status-text" id="loading-status">Quellen werden durchsucht …</div>
         <div class="blue-line w-96"></div>
-        <div class="blue-line w-84"></div>
-        <div class="blue-line w-66"></div>
+        <div class="blue-line w-86"></div>
+        <div class="blue-line w-68"></div>
       </div>
 
+      <!-- Text wird eingeladen + blauer Textmarker wischt über wichtige Stellen -->
       <div id="ai-answer"></div>
     </section>
 
@@ -1299,14 +1245,21 @@
       lines.forEach((htmlText, index) => {
         const lineEl = document.createElement("div");
         lineEl.className = "reveal-line";
-        lineEl.style.animationDelay = `${index * 0.45}s`;
+        const lineDelay = index * 0.45;
+        lineEl.style.animationDelay = `${lineDelay}s`;
         lineEl.innerHTML = htmlText;
+
+        /* Blauer Textmarker wischt kurz nach dem Einblenden der Zeile darüber */
+        lineEl.querySelectorAll(".blue-marker").forEach((markEl, mIdx) => {
+          markEl.style.animationDelay = `${lineDelay + 0.35 + mIdx * 0.15}s`;
+        });
+
         answer.appendChild(lineEl);
       });
 
       const sourcesEl = document.createElement("div");
       sourcesEl.className = "ai-sources";
-      sourcesEl.style.animationDelay = `${lines.length * 0.42}s`;
+      sourcesEl.style.animationDelay = `${lines.length * 0.45 + 0.25}s`;
       const label = escapeHtml(term || "Gurgle Wissen");
 
       const chip1 = document.createElement("button");
@@ -1399,7 +1352,7 @@
       const sparkle = document.getElementById("gemini-sparkle");
       const answer = document.getElementById("ai-answer");
 
-      overview.classList.remove("show", "done");
+      overview.classList.remove("show");
       answer.classList.remove("show");
       loadingContainer.style.display = "flex";
       loadingStatus.textContent = "Quellen werden durchsucht …";
@@ -1413,12 +1366,12 @@
       const safeTerm = escapeHtml(term);
       const lines = customLines || (term
         ? [
-            `Gemini hat relevante Quellen zu <span class="blue-mark">${safeTerm}</span> ausgewertet.`,
-            `Wichtige Kernaussage: <span class="blue-mark">Direkte Übersicht wird geladen</span> — gleich mehr dazu …`
+            `Hier ist die wichtigste Zusammenfassung zu <span class="blue-marker">${safeTerm}</span> aus aktuellen Quellen.`,
+            `Kernaussage: <span class="blue-marker">Direktes Ergebnis wird geladen</span> — gleich mehr dazu …`
           ]
         : [
-            `Gemini hat die wichtigsten Punkte <span class="blue-mark">kompakt zusammengefasst</span>.`,
-            `Einen kleinen Moment — <span class="blue-mark">Ergebnis wird geöffnet</span> …`
+            `Die wichtigsten Informationen wurden <span class="blue-marker">kompakt zusammengefasst</span>.`,
+            `Einen kleinen Moment — <span class="blue-marker">Ergebnis wird geöffnet</span> …`
           ]);
 
       setTimeout(() => {
@@ -1435,7 +1388,6 @@
         if (thisRun !== runId) return;
         loadingContainer.style.display = "none";
         sparkle.classList.remove("thinking");
-        overview.classList.add("done");
         renderAnimatedLines(lines, term);
         answer.classList.add("show");
       }, 1600);
@@ -1445,7 +1397,7 @@
         overlay.style.display = "flex";
         sound.currentTime = 0;
         sound.volume = 1;
-      }, 3950 + extraReadTime);
+      }, 4200 + extraReadTime);
     }
 
     async function startRandomFact() {
@@ -1480,16 +1432,16 @@
         const twoSentences = sentenceMatches.slice(0, 2).map(s => escapeHtml(s.trim()));
 
         startSearch(title, [
-          `<span class="blue-mark">Zufallsfakt zu „${escapeHtml(title)}“:</span>`,
+          `<span class="blue-marker">Zufallsfakt zu „${escapeHtml(title)}“:</span>`,
           ...twoSentences,
-          `<span class="blue-mark">Mehr Details werden geladen …</span>`
+          `<span class="blue-marker">Mehr Details werden geladen …</span>`
         ], 1400);
       } catch {
         const pick = fallbackFacts[Math.floor(Math.random() * fallbackFacts.length)];
         startSearch(pick.title, [
-          `<span class="blue-mark">Zufallsfakt zu „${escapeHtml(pick.title)}“:</span>`,
+          `<span class="blue-marker">Zufallsfakt zu „${escapeHtml(pick.title)}“:</span>`,
           ...pick.sentences.map(s => escapeHtml(s)),
-          `<span class="blue-mark">Mehr Details werden geladen …</span>`
+          `<span class="blue-marker">Mehr Details werden geladen …</span>`
         ], 1400);
       }
     }
