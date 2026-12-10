@@ -20,19 +20,65 @@
       font-family: "Google Sans Flex", Arial, sans-serif;
     }
 
+    /* Punkt 6: Authentischer Google-Header */
     header {
       display: flex;
+      align-items: center;
       justify-content: flex-end;
-      padding: 20px 28px;
-      color: #555;
+      gap: 16px;
+      padding: 14px 20px;
       font-size: 13px;
+    }
+
+    header a {
+      color: #202124;
+      text-decoration: none;
+    }
+
+    header a:hover {
+      text-decoration: underline;
+    }
+
+    .apps-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .apps-btn:hover {
+      background: #f1f3f4;
+    }
+
+    .apps-btn svg {
+      width: 22px;
+      height: 22px;
+      fill: #5f6368;
+    }
+
+    .avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #4285f4, #34a853);
+      color: #fff;
+      font-weight: 600;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      user-select: none;
     }
 
     main {
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 12vh 20px 50px;
+      padding: 10vh 20px 50px;
     }
 
     .logo {
@@ -40,28 +86,42 @@
       font-size: clamp(64px, 12vw, 88px);
       font-weight: 500;
       letter-spacing: -4px;
+      user-select: none;
     }
 
-    /* Offizielle Google-Farben für G-o-o-g-l-e */
     .logo span:nth-child(1), .logo span:nth-child(4) { color: #4285f4; }
     .logo span:nth-child(2), .logo span:nth-child(6) { color: #ea4335; }
     .logo span:nth-child(3) { color: #fbbc05; }
     .logo span:nth-child(5) { color: #34a853; }
 
+    /* Suchleiste + Autocomplete-Wrapper */
+    .search-wrapper {
+      position: relative;
+      width: min(580px, 94vw);
+    }
+
     .search {
       display: flex;
       align-items: center;
       gap: 14px;
-      width: min(580px, 94vw);
+      width: 100%;
       height: 48px;
       padding: 0 16px;
+      background: #fff;
       border: 1px solid #dfe1e5;
-      border-radius: 30px;
+      border-radius: 24px;
       box-shadow: 0 1px 6px #20212422;
       transition: box-shadow .2s;
     }
 
     .search:hover, .search:focus-within {
+      border-color: transparent;
+      box-shadow: 0 2px 10px #20212433;
+    }
+
+    .search-wrapper.has-suggestions .search {
+      border-bottom-left-radius: 0;
+      border-bottom-right-radius: 0;
       border-color: transparent;
       box-shadow: 0 2px 10px #20212433;
     }
@@ -82,6 +142,48 @@
       height: 20px;
       flex: 0 0 auto;
       fill: #5f6368;
+    }
+
+    /* Punkt 3: API-Suchvorschläge Dropdown */
+    .suggestions {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      z-index: 4;
+      background: #fff;
+      border-top: 1px solid #e8eaed;
+      border-bottom-left-radius: 24px;
+      border-bottom-right-radius: 24px;
+      box-shadow: 0 6px 12px #20212428;
+      padding: 6px 0 12px;
+      overflow: hidden;
+    }
+
+    .search-wrapper.has-suggestions .suggestions {
+      display: block;
+    }
+
+    .suggestion-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 9px 16px;
+      font-size: 15px;
+      color: #202124;
+      cursor: pointer;
+    }
+
+    .suggestion-item:hover {
+      background: #f1f3f4;
+    }
+
+    .suggestion-item svg {
+      width: 18px;
+      height: 18px;
+      fill: #9aa0a6;
+      flex: 0 0 auto;
     }
 
     .buttons {
@@ -106,7 +208,7 @@
       box-shadow: 0 1px 1px #0001;
     }
 
-    /* Gemini-KI-Karte im Google-Suchergebnis */
+    /* Gemini-KI-Karte */
     #ai-overview {
       display: none;
       width: min(580px, 94vw);
@@ -190,17 +292,31 @@
       display: none;
       color: #202124;
       font-size: 14.5px;
-      line-height: 1.6;
+      line-height: 1.65;
     }
 
     #ai-answer.show {
       display: block;
-      animation: answer-in .45s ease both;
     }
 
-    @keyframes answer-in {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
+    /* Punkt 1: Zeilenweise entlangfahren / aufdecken */
+    .reveal-line {
+      opacity: 0;
+      clip-path: inset(0 100% 0 0);
+      transform: translateY(4px);
+      animation: line-wipe .85s cubic-bezier(.22, .61, .36, 1) forwards;
+    }
+
+    .reveal-line + .reveal-line {
+      margin-top: 8px;
+    }
+
+    @keyframes line-wipe {
+      to {
+        opacity: 1;
+        clip-path: inset(0 0 0 0);
+        transform: translateY(0);
+      }
     }
 
     #overlay {
@@ -263,7 +379,7 @@
     }
 
     @media (max-width: 520px) {
-      main { padding-top: 14vh; }
+      main { padding-top: 10vh; }
       #overlay { padding: 14px; }
       #window { border-radius: 18px; }
     }
@@ -271,24 +387,39 @@
 </head>
 
 <body>
-  <header>Google</header>
+  <!-- Punkt 6: Google-Navigation oben rechts -->
+  <header>
+    <a href="#gmail" onclick="event.preventDefault()">Gmail</a>
+    <a href="#bilder" onclick="event.preventDefault()">Bilder</a>
+    <div class="apps-btn" title="Google-Apps" aria-label="Google-Apps">
+      <svg viewBox="0 0 24 24">
+        <path d="M6 8c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm6 12c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm-6 0c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0-6c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm6 0c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm4-8c0 1.1.9 2 2 2s2-.9 2-2-.9-2-2-2-2 .9-2 2zm-4 2c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm6 6c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 6c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2z"/>
+      </svg>
+    </div>
+    <div class="avatar" title="Google-Konto">G</div>
+  </header>
 
   <main>
     <h1 class="logo" aria-label="Google">
       <span>G</span><span>o</span><span>o</span><span>g</span><span>l</span><span>e</span>
     </h1>
 
-    <label class="search">
-      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 1 0-.71.71l.27.28v.78L20 21.49 21.49 20l-5.99-6zm-5 0A4.5 4.5 0 1 1 10.5 5a4.5 4.5 0 0 1 0 9z"/>
-      </svg>
+    <div class="search-wrapper" id="search-wrapper">
+      <label class="search">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 1 0-.71.71l.27.28v.78L20 21.49 21.49 20l-5.99-6zm-5 0A4.5 4.5 0 1 1 10.5 5a4.5 4.5 0 0 1 0 9z"/>
+        </svg>
 
-      <input id="query" type="text" placeholder="Suchbegriff eingeben …" enterkeyhint="search">
+        <input id="query" type="text" placeholder="Suchbegriff eingeben …" autocomplete="off" enterkeyhint="search">
 
-      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.93V21h2v-3.07A7 7 0 0 0 19 11z"/>
-      </svg>
-    </label>
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.93V21h2v-3.07A7 7 0 0 0 19 11z"/>
+        </svg>
+      </label>
+
+      <!-- Punkt 3: API-Suchvorschläge -->
+      <div class="suggestions" id="suggestions"></div>
+    </div>
 
     <div class="buttons">
       <button class="page-button" id="search-button" type="button">Google-Suche</button>
@@ -316,12 +447,10 @@
 
       <div class="loading-row" id="loading-row">
         <span class="mini-spinner"></span>
-        <span>Gemini denkt nach …</span>
+        <span>Gemini analysiert deine Anfrage …</span>
       </div>
 
-      <div id="ai-answer">
-        Hier ist die kurze Antwort auf deine Suche. Einen Moment — ich zeige dir gleich mehr.
-      </div>
+      <div id="ai-answer"></div>
     </section>
   </main>
 
@@ -345,10 +474,93 @@
     const overlay = document.getElementById("overlay");
     const sound = document.getElementById("sound");
     const queryInput = document.getElementById("query");
+    const searchWrapper = document.getElementById("search-wrapper");
+    const suggestionsBox = document.getElementById("suggestions");
     let runId = 0;
+    let suggestTimeout = null;
 
-    function startSearch() {
-      // Tastatur direkt beim Absenden ausblenden, bevor die KI-Animation startet
+    // Punkt 3: Wikipedia OpenSearch API für echte Suchvorschläge
+    async function fetchSuggestions(term) {
+      if (!term.trim()) {
+        hideSuggestions();
+        return;
+      }
+
+      try {
+        const url = `https://de.wikipedia.org/w/api.php?action=opensearch&search=${encodeURIComponent(term)}&limit=5&namespace=0&format=json&origin=*`;
+        const res = await fetch(url);
+        const data = await res.json();
+        const results = data[1] || [];
+
+        if (!results.length || document.activeElement !== queryInput) {
+          hideSuggestions();
+          return;
+        }
+
+        suggestionsBox.innerHTML = "";
+        results.forEach(item => {
+          const row = document.createElement("div");
+          row.className = "suggestion-item";
+          row.innerHTML = `
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 1 0-.71.71l.27.28v.78L20 21.49 21.49 20l-5.99-6zm-5 0A4.5 4.5 0 1 1 10.5 5a4.5 4.5 0 0 1 0 9z"/>
+            </svg>
+            <span></span>
+          `;
+          row.querySelector("span").textContent = item;
+          row.addEventListener("mousedown", e => {
+            e.preventDefault();
+            queryInput.value = item;
+            hideSuggestions();
+            startSearch();
+          });
+          suggestionsBox.appendChild(row);
+        });
+
+        searchWrapper.classList.add("has-suggestions");
+      } catch {
+        hideSuggestions();
+      }
+    }
+
+    function hideSuggestions() {
+      searchWrapper.classList.remove("has-suggestions");
+    }
+
+    queryInput.addEventListener("input", () => {
+      clearTimeout(suggestTimeout);
+      suggestTimeout = setTimeout(() => fetchSuggestions(queryInput.value), 160);
+    });
+
+    queryInput.addEventListener("blur", () => {
+      setTimeout(hideSuggestions, 120);
+    });
+
+    // Punkt 1: Hilfsfunktion für zeilenweises Entlangfahren
+    function renderAnimatedLines(lines) {
+      const answer = document.getElementById("ai-answer");
+      answer.innerHTML = "";
+
+      lines.forEach((htmlText, index) => {
+        const lineEl = document.createElement("div");
+        lineEl.className = "reveal-line";
+        lineEl.style.animationDelay = `${index * 0.45}s`;
+        lineEl.innerHTML = htmlText;
+        answer.appendChild(lineEl);
+      });
+    }
+
+    function escapeHtml(str) {
+      const div = document.createElement("div");
+      div.textContent = str;
+      return div.innerHTML;
+    }
+
+    // Punkt 2 & Standard-Suche
+    function startSearch(customLines = null, extraReadTime = 0) {
+      hideSuggestions();
+
+      // Tastatur vor der KI-Animation ausblenden
       queryInput.blur();
       if (document.activeElement instanceof HTMLElement) {
         document.activeElement.blur();
@@ -358,45 +570,102 @@
       const overview = document.getElementById("ai-overview");
       const loading = document.getElementById("loading-row");
       const answer = document.getElementById("ai-answer");
+      const term = queryInput.value.trim();
 
       overview.classList.remove("show");
       answer.classList.remove("show");
       loading.style.display = "flex";
 
-      // Beginnt stumm durch den Klick; der Ton wird beim Erscheinen des Fensters aktiviert.
       sound.pause();
       sound.currentTime = 0;
       sound.volume = 0;
       sound.play().catch(() => {});
 
+      const lines = customLines || (term
+        ? [
+            `Ich habe die wichtigsten Informationen zu <strong>${escapeHtml(term)}</strong> zusammengefasst.`,
+            `Einen kleinen Moment — ich lade das direkte Ergebnis für dich …`
+          ]
+        : [
+            `Hier ist die kurze Antwort auf deine Suche.`,
+            `Einen Moment — ich zeige dir gleich mehr …`
+          ]);
+
       setTimeout(() => {
         if (thisRun !== runId) return;
-
         overview.style.display = "block";
         requestAnimationFrame(() => overview.classList.add("show"));
       }, 250);
 
       setTimeout(() => {
         if (thisRun !== runId) return;
-
         loading.style.display = "none";
+        renderAnimatedLines(lines);
         answer.classList.add("show");
-      }, 1500);
+      }, 1450);
 
       setTimeout(() => {
         if (thisRun !== runId) return;
-
         overlay.style.display = "flex";
         sound.currentTime = 0;
         sound.volume = 1;
-      }, 3600);
+      }, 3700 + extraReadTime);
+    }
+
+    // Punkt 5: "Auf gut Glück!" holt echten Wikipedia Random Fact (2 Sätze)
+    async function startRandomFact() {
+      hideSuggestions();
+      queryInput.blur();
+
+      const fallbackFacts = [
+        {
+          title: "Honig",
+          sentences: [
+            "Echter Bienenhonig verdirbt praktisch nie, weil er extrem wenig Wasser enthält und leicht sauer ist.",
+            "Archäologen haben in altägyptischen Gräbern über 3.000 Jahre alten Honig gefunden, der noch essbar war."
+          ]
+        },
+        {
+          title: "Oktopus",
+          sentences: [
+            "Ein Oktopus besitzt drei Herzen, neun Gehirne und blaues Blut auf Kupferbasis.",
+            "Zwei der Herzen pumpen Blut durch die Kiemen, während das dritte den restlichen Körper versorgt."
+          ]
+        }
+      ];
+
+      try {
+        const res = await fetch("https://de.wikipedia.org/api/rest_v1/page/random/summary");
+        const data = await res.json();
+        const title = data.title || "Zufälliges Wissen";
+        const extract = (data.extract || "").trim();
+
+        // Erste 2 Sätze aus dem Artikel extrahieren
+        const sentenceMatches = extract.match(/[^.!?]+[.!?]+/g) || [extract];
+        const twoSentences = sentenceMatches.slice(0, 2).map(s => escapeHtml(s.trim()));
+
+        queryInput.value = title;
+        startSearch([
+          `<strong>Zufallsfakt zu „${escapeHtml(title)}“:</strong>`,
+          ...twoSentences,
+          `<em>Mehr Details werden geladen …</em>`
+        ], 1400);
+      } catch {
+        const pick = fallbackFacts[Math.floor(Math.random() * fallbackFacts.length)];
+        queryInput.value = pick.title;
+        startSearch([
+          `<strong>Zufallsfakt zu „${escapeHtml(pick.title)}“:</strong>`,
+          ...pick.sentences.map(s => escapeHtml(s)),
+          `<em>Mehr Details werden geladen …</em>`
+        ], 1400);
+      }
     }
 
     document.getElementById("search-button")
-      .addEventListener("click", startSearch);
+      .addEventListener("click", () => startSearch());
 
     document.getElementById("surprise-button")
-      .addEventListener("click", startSearch);
+      .addEventListener("click", startRandomFact);
 
     queryInput.addEventListener("keydown", event => {
       if (event.key === "Enter") {
