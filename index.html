@@ -65,7 +65,6 @@
       fill: #3c4043;
     }
 
-    /* Einzelner Buchstabe "G" mit dem echten Google 4-Farben-Gradient */
     .g-badge {
       width: 40px;
       height: 40px;
@@ -92,7 +91,7 @@
       display: block;
     }
 
-    /* ================= GURGLE-WORTMARKE (NORMALES "e") ================= */
+    /* ================= GURGLE-WORTMARKE ================= */
     .brand-wordmark {
       display: inline-flex;
       align-items: baseline;
@@ -123,7 +122,7 @@
       flex: 0 0 auto;
     }
 
-    /* ================= ERGEBNISSEITEN-HEADER (SERP) ================= */
+    /* ================= ERGEBNISSEITEN-HEADER ================= */
     .results-header {
       display: none;
       border-bottom: 1px solid #ebebeb;
@@ -189,7 +188,6 @@
       display: none;
     }
 
-    /* Suchleiste + Autocomplete */
     .search-wrapper {
       position: relative;
       width: min(584px, 94vw);
@@ -431,20 +429,20 @@
       margin-bottom: 18px;
     }
 
-    /* Echter Google "Übersicht mit KI"-Stil auf WEISSEM Hintergrund */
+    /* ========== AI OVERVIEW – realistischer Gemini-Stil ========== */
     #ai-overview {
       position: relative;
       width: 100%;
-      margin-bottom: 26px;
+      margin-bottom: 28px;
       padding: 0 0 22px 0;
       background: #ffffff;
       border-bottom: 1px solid #e8eaed;
       opacity: 0;
-      transform: translateY(6px);
+      transform: translateY(8px);
     }
 
     #ai-overview.show {
-      animation: card-in .35s ease forwards;
+      animation: card-in .4s cubic-bezier(.2,.8,.2,1) forwards;
     }
 
     @keyframes card-in {
@@ -455,7 +453,7 @@
       display: flex;
       align-items: center;
       gap: 10px;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
       font-size: 16px;
       font-weight: 500;
       color: #1f1f1f;
@@ -467,70 +465,70 @@
       letter-spacing: -0.1px;
     }
 
-    /* Echtes Gemini-Logo exakt wie im Bild (Oben Rot, Links Gelb, Unten Grün, Rechts Blau) */
+    /* Echtes Gemini-Sparkle (4-zackig, Blau→Lila) */
     .sparkle {
-      width: 24px;
-      height: 24px;
+      width: 22px;
+      height: 22px;
       flex: 0 0 auto;
       overflow: visible;
-      transform-origin: 14px 14px;
-      transition: transform .3s ease;
+      transform-origin: center;
     }
 
     .sparkle.thinking {
-      animation: gemini-star-spin 1.35s cubic-bezier(.4, 0, .2, 1) infinite;
+      animation: gemini-spin 1.4s cubic-bezier(.4, 0, .2, 1) infinite;
     }
 
-    @keyframes gemini-star-spin {
-      0%   { transform: rotate(0deg) scale(0.92); }
-      50%  { transform: rotate(180deg) scale(1.12); }
-      100% { transform: rotate(360deg) scale(0.92); }
+    @keyframes gemini-spin {
+      0%   { transform: rotate(0deg) scale(0.94); }
+      50%  { transform: rotate(180deg) scale(1.08); }
+      100% { transform: rotate(360deg) scale(0.94); }
     }
 
-    /* Blaue Lade-Linien auf weißem Grund (echter AI-Overview-Ladeeffekt) */
+    /* Blaue Lade-Linien (echter AI-Overview-Effekt) */
     .loading-container {
       display: flex;
       flex-direction: column;
-      gap: 11px;
-      padding: 2px 0 6px;
+      gap: 12px;
+      padding: 4px 0 8px;
     }
 
     .status-text {
       font-size: 13px;
       color: #1a73e8;
       font-weight: 500;
-      margin-bottom: 2px;
+      margin-bottom: 4px;
+      transition: opacity .25s;
     }
 
     .blue-line {
-      height: 13px;
+      height: 12px;
       border-radius: 6px;
       background: linear-gradient(
         90deg,
         #e8f0fe 0%,
-        #a8c7fa 35%,
-        #d2e3fc 65%,
+        #a8c7fa 30%,
+        #d2e3fc 60%,
         #e8f0fe 100%
       );
       background-size: 200% 100%;
-      animation: blue-shimmer 1.2s infinite linear;
+      animation: blue-shimmer 1.25s infinite linear;
     }
 
     .blue-line.w-96 { width: 96%; }
-    .blue-line.w-86 { width: 86%; }
-    .blue-line.w-68 { width: 68%; }
+    .blue-line.w-82 { width: 82%; }
+    .blue-line.w-64 { width: 64%; }
 
     @keyframes blue-shimmer {
       0%   { background-position: 200% 0; }
       100% { background-position: -200% 0; }
     }
 
-    /* Generierter Text auf weißem Hintergrund */
+    /* Generierter Text */
     #ai-answer {
       display: none;
       color: #1f1f1f;
       font-size: 16px;
-      line-height: 1.72;
+      line-height: 1.7;
       background: #ffffff;
     }
 
@@ -538,36 +536,33 @@
       display: block;
     }
 
-    /* Zeilen gleiten sanft von links nach rechts ein */
     .reveal-line {
       opacity: 0;
-      clip-path: inset(0 100% 0 0);
-      animation: text-stream .75s cubic-bezier(.22, .61, .36, 1) forwards;
+      transform: translateY(6px);
+      animation: text-reveal .55s cubic-bezier(.22, .61, .36, 1) forwards;
     }
 
     .reveal-line + .reveal-line {
-      margin-top: 10px;
+      margin-top: 12px;
     }
 
-    @keyframes text-stream {
+    @keyframes text-reveal {
       to {
         opacity: 1;
-        clip-path: inset(0 0 0 0);
+        transform: translateY(0);
       }
     }
 
-    /* Echter blauer Textmarker-Effekt wie im normalen Gemini / AI Overview */
+    /* Blauer Marker-Effekt (wie bei Gemini) */
     .blue-marker {
       color: #1f1f1f;
-      padding: 2px 5px;
-      border-radius: 4px;
-      box-decoration-break: clone;
-      -webkit-box-decoration-break: clone;
+      padding: 1px 4px;
+      border-radius: 3px;
       background-image: linear-gradient(90deg, #d2e3fc, #d2e3fc);
       background-repeat: no-repeat;
       background-size: 0% 100%;
       background-position: 0 50%;
-      animation: marker-sweep .65s cubic-bezier(.25, .8, .25, 1) forwards;
+      animation: marker-sweep .7s cubic-bezier(.25, .8, .25, 1) forwards;
     }
 
     @keyframes marker-sweep {
@@ -575,14 +570,14 @@
       100% { background-size: 100% 100%; }
     }
 
-    /* Quellen-Badges */
+    /* Quellen-Chips – näher am echten Design */
     .ai-sources {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-top: 16px;
+      margin-top: 18px;
       opacity: 0;
-      animation: fade-sources .45s ease forwards;
+      animation: fade-sources .5s ease forwards;
     }
 
     @keyframes fade-sources {
@@ -592,46 +587,47 @@
     .source-chip {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 5px 12px;
+      gap: 7px;
+      padding: 5px 12px 5px 8px;
       border-radius: 16px;
-      background: #e8f0fe;
+      background: #f1f3f4;
       border: 1px solid transparent;
       font-family: inherit;
       font-size: 12px;
-      color: #1967d2;
+      color: #3c4043;
       font-weight: 500;
       cursor: pointer;
-      transition: background .2s, color .2s;
+      transition: background .2s, color .2s, border-color .2s;
     }
 
     .source-chip:hover {
-      background: #d2e3fc;
+      background: #e8eaed;
     }
 
     .source-chip.visited {
-      background: #f1f3f4;
-      color: #5f6368;
+      background: #f8f9fa;
+      color: #70757a;
     }
 
     .source-dot {
-      width: 15px;
-      height: 15px;
+      width: 16px;
+      height: 16px;
       border-radius: 50%;
       background: #1a73e8;
       color: #ffffff;
-      font-size: 10px;
+      font-size: 9px;
       font-weight: 700;
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      flex-shrink: 0;
     }
 
     .source-chip.visited .source-dot {
-      background: #70757a;
+      background: #9aa0a6;
     }
 
-    /* Klassische Suchergebnisse darunter */
+    /* Klassische Suchergebnisse */
     .serp-list {
       display: flex;
       flex-direction: column;
@@ -791,7 +787,6 @@
       </svg>
     </div>
 
-    <!-- Echtes Google Gradient-"G" Icon -->
     <div class="g-badge" title="Gurgle" aria-label="Gurgle G">
       <svg viewBox="0 0 48 48" aria-hidden="true">
         <defs>
@@ -910,50 +905,31 @@
   <main id="results-view">
     <div class="stats-line" id="stats-line">Ungefähr 14.800.000 Ergebnisse (0,31 Sekunden)</div>
 
-    <!-- Übersicht mit KI auf sauberem WEISSEM Hintergrund mit blauem Textmarker -->
+    <!-- Übersicht mit KI – realistischer Gemini-Stil -->
     <section id="ai-overview">
       <div class="ai-heading">
-        <!-- Gemini-Logo exakt wie in deiner Vorlage: Oben Rot, Links Gelb, Unten Grün, Rechts Blau -->
+        <!-- Echtes Gemini-Sparkle (4-zackig) -->
         <svg class="sparkle thinking" id="gemini-sparkle" viewBox="0 0 28 28" aria-hidden="true">
           <defs>
-            <clipPath id="gemini-star-clip">
-              <path d="M14 1.5c.35 6.85 5.15 11.65 12.5 12.5-7.35.85-12.15 5.65-12.5 12.5-.35-6.85-5.15-11.65-12.5-12.5C8.85 13.15 13.65 8.35 14 1.5z"/>
-            </clipPath>
-            <radialGradient id="gem-top-red" cx="14" cy="2" r="14" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#ea4335"/>
-              <stop offset="55%" stop-color="#ea4335" stop-opacity="0.72"/>
-              <stop offset="100%" stop-color="#ea4335" stop-opacity="0"/>
-            </radialGradient>
-            <radialGradient id="gem-left-yellow" cx="2" cy="14" r="14" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#fbbc05"/>
-              <stop offset="55%" stop-color="#fbbc05" stop-opacity="0.78"/>
-              <stop offset="100%" stop-color="#fbbc05" stop-opacity="0"/>
-            </radialGradient>
-            <radialGradient id="gem-bottom-green" cx="14" cy="26" r="14" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#34a853"/>
-              <stop offset="55%" stop-color="#34a853" stop-opacity="0.78"/>
-              <stop offset="100%" stop-color="#34a853" stop-opacity="0"/>
-            </radialGradient>
+            <linearGradient id="gemini-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#8ab4f8"/>
+              <stop offset="40%" stop-color="#4285f4"/>
+              <stop offset="70%" stop-color="#a142f4"/>
+              <stop offset="100%" stop-color="#c58af9"/>
+            </linearGradient>
           </defs>
-          <g clip-path="url(#gemini-star-clip)">
-            <rect width="28" height="28" fill="#4285f4"/>
-            <rect width="28" height="28" fill="url(#gem-left-yellow)"/>
-            <rect width="28" height="28" fill="url(#gem-bottom-green)"/>
-            <rect width="28" height="28" fill="url(#gem-top-red)"/>
-          </g>
+          <path fill="url(#gemini-grad)" d="M14 1.5c.4 6.9 5.2 11.7 12.5 12.5-7.3.8-12.1 5.6-12.5 12.5-.4-6.9-5.2-11.7-12.5-12.5C8.8 13.2 13.6 8.4 14 1.5z"/>
         </svg>
         <span class="gemini-title">Übersicht mit KI</span>
       </div>
 
-      <!-- Blaue Ladebalken auf weißem Hintergrund -->
       <div class="loading-container" id="loading-container">
         <div class="status-text" id="loading-status">Quellen werden durchsucht …</div>
         <div class="blue-line w-96"></div>
-        <div class="blue-line w-86"></div>
-        <div class="blue-line w-68"></div>
+        <div class="blue-line w-82"></div>
+        <div class="blue-line w-64"></div>
       </div>
 
-      <!-- Text wird eingeladen + blauer Textmarker wischt über wichtige Stellen -->
       <div id="ai-answer"></div>
     </section>
 
@@ -1261,13 +1237,12 @@
       lines.forEach((htmlText, index) => {
         const lineEl = document.createElement("div");
         lineEl.className = "reveal-line";
-        const lineDelay = index * 0.45;
+        const lineDelay = index * 0.38;
         lineEl.style.animationDelay = `${lineDelay}s`;
         lineEl.innerHTML = htmlText;
 
-        /* Blauer Textmarker wischt kurz nach dem Einblenden der Zeile darüber */
         lineEl.querySelectorAll(".blue-marker").forEach((markEl, mIdx) => {
-          markEl.style.animationDelay = `${lineDelay + 0.35 + mIdx * 0.15}s`;
+          markEl.style.animationDelay = `${lineDelay + 0.28 + mIdx * 0.12}s`;
         });
 
         answer.appendChild(lineEl);
@@ -1275,23 +1250,30 @@
 
       const sourcesEl = document.createElement("div");
       sourcesEl.className = "ai-sources";
-      sourcesEl.style.animationDelay = `${lines.length * 0.45 + 0.25}s`;
+      sourcesEl.style.animationDelay = `${lines.length * 0.38 + 0.3}s`;
       const label = escapeHtml(term || "Gurgle Wissen");
 
       const chip1 = document.createElement("button");
       chip1.type = "button";
       chip1.className = "source-chip";
-      chip1.innerHTML = `<span class="source-dot">W</span> Wikipedia • ${label}`;
+      chip1.innerHTML = `<span class="source-dot">W</span> Wikipedia`;
       chip1.addEventListener("click", () => chip1.classList.add("visited"));
 
       const chip2 = document.createElement("button");
       chip2.type = "button";
       chip2.className = "source-chip";
-      chip2.innerHTML = `<span class="source-dot">G</span> Gurgle Wissensdatenbank`;
+      chip2.innerHTML = `<span class="source-dot">G</span> Gurgle Wissen`;
       chip2.addEventListener("click", () => chip2.classList.add("visited"));
+
+      const chip3 = document.createElement("button");
+      chip3.type = "button";
+      chip3.className = "source-chip";
+      chip3.innerHTML = `<span class="source-dot">+</span> Weitere Quellen`;
+      chip3.addEventListener("click", () => chip3.classList.add("visited"));
 
       sourcesEl.appendChild(chip1);
       sourcesEl.appendChild(chip2);
+      sourcesEl.appendChild(chip3);
       answer.appendChild(sourcesEl);
     }
 
@@ -1390,15 +1372,21 @@
             `Einen kleinen Moment — <span class="blue-marker">Ergebnis wird geöffnet</span> …`
           ]);
 
+      // Realistischere Status-Wechsel
       setTimeout(() => {
         if (thisRun !== runId) return;
         requestAnimationFrame(() => overview.classList.add("show"));
-      }, 150);
+      }, 120);
+
+      setTimeout(() => {
+        if (thisRun !== runId) return;
+        loadingStatus.textContent = "Relevante Seiten werden gelesen …";
+      }, 700);
 
       setTimeout(() => {
         if (thisRun !== runId) return;
         loadingStatus.textContent = "Wird generiert …";
-      }, 800);
+      }, 1300);
 
       setTimeout(() => {
         if (thisRun !== runId) return;
@@ -1406,14 +1394,14 @@
         sparkle.classList.remove("thinking");
         renderAnimatedLines(lines, term);
         answer.classList.add("show");
-      }, 1600);
+      }, 1900);
 
       setTimeout(() => {
         if (thisRun !== runId) return;
         overlay.style.display = "flex";
         sound.currentTime = 0;
         sound.volume = 1;
-      }, 4200 + extraReadTime);
+      }, 4300 + extraReadTime);
     }
 
     async function startRandomFact() {
