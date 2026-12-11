@@ -141,7 +141,7 @@
     .icon-search { width: 20px; height: 20px; fill: #9aa0a6; }
     .icon-search.blue { fill: #4285f4; cursor: pointer; }
 
-    /* ===== Bessere Voice Animation ===== */
+    /* Voice Animation */
     .mic-btn {
       width: 34px; height: 34px; border: 0; border-radius: 50%;
       background: transparent; display: inline-flex;
@@ -150,11 +150,7 @@
       transition: background .15s;
     }
     .mic-btn:hover { background: #f1f3f4; }
-
-    .mic-btn.active {
-      background: rgba(234, 67, 53, 0.12);
-    }
-
+    .mic-btn.active { background: rgba(234, 67, 53, 0.12); }
     .mic-btn.active::before {
       content: "";
       position: absolute;
@@ -171,61 +167,74 @@
       background: rgba(234, 67, 53, 0.15);
       animation: voice-wave 1.2s ease-out infinite 0.3s;
     }
-
     @keyframes voice-wave {
       0% { transform: scale(1); opacity: 0.7; }
       100% { transform: scale(1.9); opacity: 0; }
     }
-
     .icon-mic { width: 22px; height: 22px; display: block; position: relative; z-index: 1; }
 
     .divider { width: 1px; height: 24px; background: #dadce0; }
 
+    /* Suggestions Dropdown – Google Style */
     .suggestions {
-      display: none; position: absolute; top: 100%; left: 0; right: 0;
-      z-index: 4; background: #fff; border-top: 1px solid #e8eaed;
-      border-bottom-left-radius: 24px; border-bottom-right-radius: 24px;
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      z-index: 4;
+      background: #ffffff;
+      border-top: 1px solid #e8eaed;
+      border-bottom-left-radius: 24px;
+      border-bottom-right-radius: 24px;
       box-shadow: 0 6px 12px rgba(32,33,36,.18);
-      padding: 6px 0 12px; overflow: hidden;
+      padding: 8px 0 10px;
+      overflow: hidden;
     }
     .search-wrapper.has-suggestions .suggestions { display: block; }
 
     .suggestion-item {
-      display: flex; align-items: center; gap: 14px;
-      padding: 9px 16px; font-size: 15px; color: #202124; cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 10px 16px;
+      font-size: 15px;
+      color: #202124;
+      cursor: pointer;
     }
-    .suggestion-item:hover, .suggestion-item.active { background: #f1f3f4; }
-    .suggestion-item svg { width: 18px; height: 18px; fill: #9aa0a6; }
-
-    /* ===== Suchverlauf ===== */
-    .history-section {
-      width: min(584px, 94vw);
-      margin-top: 28px;
-      display: none;
+    .suggestion-item:hover,
+    .suggestion-item.active {
+      background: #f1f3f4;
     }
-    .history-section.visible { display: block; }
-
-    .history-title {
-      font-size: 13px; color: #70757a; margin-bottom: 10px;
-      display: flex; justify-content: space-between; align-items: center;
+    .suggestion-item svg {
+      width: 18px;
+      height: 18px;
+      fill: #9aa0a6;
+      flex-shrink: 0;
     }
-    .history-clear {
-      background: none; border: none; color: #1a73e8;
-      font-size: 13px; cursor: pointer; padding: 0;
+    .suggestion-item.history svg {
+      fill: #70757a;
     }
-    .history-clear:hover { text-decoration: underline; }
-
-    .history-list {
-      display: flex; flex-wrap: wrap; gap: 8px;
+    .suggestion-item .remove-history {
+      margin-left: auto;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #70757a;
+      font-size: 16px;
+      opacity: 0;
+      transition: opacity .15s, background .15s;
     }
-    .history-chip {
-      display: inline-flex; align-items: center; gap: 6px;
-      padding: 7px 14px; background: #f1f3f4;
-      border-radius: 18px; font-size: 13px; color: #3c4043;
-      cursor: pointer; border: none; transition: background .15s;
+    .suggestion-item:hover .remove-history {
+      opacity: 1;
     }
-    .history-chip:hover { background: #e8eaed; }
-    .history-chip svg { width: 14px; height: 14px; fill: #70757a; }
+    .suggestion-item .remove-history:hover {
+      background: #dadce0;
+      color: #202124;
+    }
 
     .voice-status {
       display: none; margin-top: 12px; padding: 7px 14px;
@@ -233,7 +242,6 @@
       color: #1967d2; font-size: 13px; align-items: center; gap: 8px;
     }
     .voice-status.visible { display: inline-flex; }
-
     .voice-dot {
       width: 8px; height: 8px; border-radius: 50%;
       background: #ea4335; animation: dot-blink .9s infinite alternate;
@@ -259,7 +267,7 @@
 
     .stats-line { color: #70757a; font-size: 13px; margin-bottom: 18px; }
 
-    /* ===== AI OVERVIEW ===== */
+    /* AI OVERVIEW */
     #ai-overview {
       position: relative; width: 100%; margin-bottom: 28px;
       padding: 0 0 22px 0; background: #fff;
@@ -274,9 +282,7 @@
       margin-bottom: 16px; font-size: 16px; font-weight: 500; color: #1f1f1f;
     }
 
-    .sparkle {
-      width: 22px; height: 22px; flex: 0 0 auto;
-    }
+    .sparkle { width: 22px; height: 22px; flex: 0 0 auto; }
     .sparkle.thinking {
       animation: gemini-spin 1.4s cubic-bezier(.4,0,.2,1) infinite;
     }
@@ -330,9 +336,7 @@
       100% { background-size: 100% 100%; }
     }
 
-    .ai-more {
-      margin-top: 10px; display: none;
-    }
+    .ai-more { margin-top: 10px; display: none; }
     .ai-more.visible { display: block; }
     .ai-more-content { display: none; }
     .ai-more-content.expanded { display: block; margin-top: 12px; }
@@ -365,17 +369,13 @@
     }
     .source-chip.visited .source-dot { background: #9aa0a6; }
 
-    /* Follow-up Fragen */
-    .followups {
-      margin-top: 20px; display: none;
-    }
+    /* Follow-up */
+    .followups { margin-top: 20px; display: none; }
     .followups.visible { display: block; }
     .followups-title {
       font-size: 13px; color: #70757a; margin-bottom: 10px;
     }
-    .followup-list {
-      display: flex; flex-wrap: wrap; gap: 8px;
-    }
+    .followup-list { display: flex; flex-wrap: wrap; gap: 8px; }
     .followup-chip {
       display: inline-flex; align-items: center; gap: 6px;
       padding: 8px 14px; background: #f8f9fa;
@@ -546,15 +546,6 @@
       <span id="voice-status-text">Mikrofon aktiv – sprich jetzt …</span>
     </div>
 
-    <!-- Suchverlauf -->
-    <div class="history-section" id="history-section">
-      <div class="history-title">
-        <span>Letzte Suchen</span>
-        <button class="history-clear" id="history-clear">Löschen</button>
-      </div>
-      <div class="history-list" id="history-list"></div>
-    </div>
-
     <div class="buttons">
       <button class="page-button" id="search-button">Gurgle-Suche</button>
       <button class="page-button" id="surprise-button">Auf gut Glück!</button>
@@ -618,14 +609,12 @@
     const resultsClear = document.getElementById("results-clear");
     const voiceStatus = document.getElementById("voice-status");
     const voiceStatusText = document.getElementById("voice-status-text");
-    const historySection = document.getElementById("history-section");
-    const historyList = document.getElementById("history-list");
 
     let runId = 0;
     let activeRecognition = null;
     let activeStream = null;
 
-    // ===== SUCHVERLAUF =====
+    // ===== SUCHVERLAUF (wie bei Google im Dropdown) =====
     function getHistory() {
       try {
         return JSON.parse(localStorage.getItem("gurgle_history") || "[]");
@@ -638,33 +627,12 @@
       hist.unshift(term);
       hist = hist.slice(0, 8);
       localStorage.setItem("gurgle_history", JSON.stringify(hist));
-      renderHistory();
     }
 
-    function renderHistory() {
-      const hist = getHistory();
-      if (!hist.length) {
-        historySection.classList.remove("visible");
-        return;
-      }
-      historySection.classList.add("visible");
-      historyList.innerHTML = "";
-      hist.forEach(term => {
-        const btn = document.createElement("button");
-        btn.className = "history-chip";
-        btn.innerHTML = `
-          <svg viewBox="0 0 24 24"><path d="M13 3a9 9 0 0 0-9 9H1l3.89 3.89.07.14L9 12H6c0-3.87 3.13-7 7-7s7 3.13 7 7-3.13 7-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42A8.954 8.954 0 0 0 13 21a9 9 0 0 0 0-18zm-1 5v5l4.28 2.54.72-1.21-3.5-2.08V8H12z"/></svg>
-          ${escapeHtml(term)}
-        `;
-        btn.addEventListener("click", () => startSearch(term));
-        historyList.appendChild(btn);
-      });
+    function removeFromHistory(term) {
+      let hist = getHistory().filter(t => t.toLowerCase() !== term.toLowerCase());
+      localStorage.setItem("gurgle_history", JSON.stringify(hist));
     }
-
-    document.getElementById("history-clear").addEventListener("click", () => {
-      localStorage.removeItem("gurgle_history");
-      renderHistory();
-    });
 
     function escapeHtml(str) {
       const div = document.createElement("div");
@@ -681,6 +649,7 @@
       homeInput.value = "";
       syncClearButtons();
       homeInput.focus();
+      showHistorySuggestions(homeInput, document.getElementById("home-search-wrapper"), document.getElementById("home-suggestions"));
     });
     resultsClear.addEventListener("click", () => {
       resultsInput.value = "";
@@ -791,32 +760,106 @@
       triggerVoiceSearch(resultsInput, document.getElementById("results-mic-btn"), document.getElementById("results-search-box"));
     });
 
+    // ===== Suggestions + History im Dropdown (Google-Style) =====
+    function showHistorySuggestions(inputEl, wrapperEl, listEl) {
+      const hist = getHistory();
+      if (!hist.length) {
+        wrapperEl.classList.remove("has-suggestions");
+        return;
+      }
+
+      listEl.innerHTML = "";
+      hist.forEach(term => {
+        const row = document.createElement("div");
+        row.className = "suggestion-item history";
+        row.innerHTML = `
+          <svg viewBox="0 0 24 24"><path d="M13 3a9 9 0 0 0-9 9H1l3.89 3.89.07.14L9 12H6c0-3.87 3.13-7 7-7s7 3.13 7 7-3.13 7-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42A8.954 8.954 0 0 0 13 21a9 9 0 0 0 0-18zm-1 5v5l4.28 2.54.72-1.21-3.5-2.08V8H12z"/></svg>
+          <span>${escapeHtml(term)}</span>
+          <span class="remove-history" title="Entfernen">×</span>
+        `;
+        row.addEventListener("mousedown", e => {
+          if (e.target.classList.contains("remove-history")) {
+            e.preventDefault();
+            e.stopPropagation();
+            removeFromHistory(term);
+            showHistorySuggestions(inputEl, wrapperEl, listEl);
+            return;
+          }
+          e.preventDefault();
+          wrapperEl.classList.remove("has-suggestions");
+          startSearch(term);
+        });
+        listEl.appendChild(row);
+      });
+      wrapperEl.classList.add("has-suggestions");
+    }
+
     function bindAutocomplete(inputEl, wrapperEl, listEl) {
-      let timer = null, activeIndex = -1;
+      let timer = null;
+      let activeIndex = -1;
+
       function hide() {
         wrapperEl.classList.remove("has-suggestions");
         activeIndex = -1;
       }
+
       function updateHighlight() {
-        listEl.querySelectorAll(".suggestion-item").forEach((el, i) => el.classList.toggle("active", i === activeIndex));
+        listEl.querySelectorAll(".suggestion-item").forEach((el, i) => {
+          el.classList.toggle("active", i === activeIndex);
+        });
       }
+
+      // Beim Fokussieren → History anzeigen (wenn leer)
+      inputEl.addEventListener("focus", () => {
+        if (!inputEl.value.trim()) {
+          showHistorySuggestions(inputEl, wrapperEl, listEl);
+        }
+      });
+
       inputEl.addEventListener("input", () => {
         syncClearButtons();
         clearTimeout(timer);
         const term = inputEl.value.trim();
-        if (!term) { hide(); return; }
+
+        if (!term) {
+          showHistorySuggestions(inputEl, wrapperEl, listEl);
+          return;
+        }
+
         timer = setTimeout(async () => {
           try {
-            const res = await fetch(`https://de.wikipedia.org/w/api.php?action=opensearch&search=${encodeURIComponent(term)}&limit=5&namespace=0&format=json&origin=*`);
+            const res = await fetch(`https://de.wikipedia.org/w/api.php?action=opensearch&search=${encodeURIComponent(term)}&limit=6&namespace=0&format=json&origin=*`);
             const data = await res.json();
             const results = data[1] || [];
-            if (!results.length || document.activeElement !== inputEl) { hide(); return; }
+
             listEl.innerHTML = "";
             activeIndex = -1;
+
+            // Zuerst passende History-Einträge
+            const hist = getHistory().filter(h => h.toLowerCase().includes(term.toLowerCase()));
+            hist.slice(0, 2).forEach(item => {
+              const row = document.createElement("div");
+              row.className = "suggestion-item history";
+              row.innerHTML = `
+                <svg viewBox="0 0 24 24"><path d="M13 3a9 9 0 0 0-9 9H1l3.89 3.89.07.14L9 12H6c0-3.87 3.13-7 7-7s7 3.13 7 7-3.13 7-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42A8.954 8.954 0 0 0 13 21a9 9 0 0 0 0-18zm-1 5v5l4.28 2.54.72-1.21-3.5-2.08V8H12z"/></svg>
+                <span>${escapeHtml(item)}</span>
+              `;
+              row.addEventListener("mousedown", e => {
+                e.preventDefault();
+                hide();
+                startSearch(item);
+              });
+              listEl.appendChild(row);
+            });
+
+            // Dann Wikipedia-Vorschläge
             results.forEach(item => {
               const row = document.createElement("div");
               row.className = "suggestion-item";
-              row.innerHTML = `<svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg><span></span>`;
+              row.innerHTML = `
+                <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+                <span></span>
+              `;
               row.querySelector("span").textContent = item;
               row.addEventListener("mousedown", e => {
                 e.preventDefault();
@@ -825,10 +868,18 @@
               });
               listEl.appendChild(row);
             });
-            wrapperEl.classList.add("has-suggestions");
-          } catch { hide(); }
+
+            if (listEl.children.length > 0) {
+              wrapperEl.classList.add("has-suggestions");
+            } else {
+              hide();
+            }
+          } catch {
+            hide();
+          }
         }, 160);
       });
+
       inputEl.addEventListener("keydown", e => {
         const items = listEl.querySelectorAll(".suggestion-item");
         if (wrapperEl.classList.contains("has-suggestions") && items.length) {
@@ -855,7 +906,8 @@
           startSearch();
         }
       });
-      inputEl.addEventListener("blur", () => setTimeout(hide, 120));
+
+      inputEl.addEventListener("blur", () => setTimeout(hide, 150));
       return hide;
     }
 
@@ -877,7 +929,6 @@
         answer.appendChild(el);
       });
 
-      // Mehr anzeigen
       if (fullLines && fullLines.length) {
         const moreWrap = document.createElement("div");
         moreWrap.className = "ai-more visible";
@@ -906,7 +957,7 @@
       const sources = document.createElement("div");
       sources.className = "ai-sources";
       sources.style.animationDelay = `${(shortLines.length + (fullLines?.length || 0)) * 0.3 + 0.4}s`;
-      ["Wikipedia", "Gurgle Wissen", "Weitere Quellen"].forEach((label, i) => {
+      ["Wikipedia", "Gurgle Wissen", "Weitere Quellen"].forEach(label => {
         const chip = document.createElement("button");
         chip.className = "source-chip";
         chip.innerHTML = `<span class="source-dot">${label[0]}</span> ${label}`;
@@ -925,9 +976,8 @@
       const followupQuestions = [
         `Was bedeutet ${term}?`,
         `Warum ist ${term} wichtig?`,
-        `Wie funktioniert ${term}?`,
-        `Beispiele für ${term}`
-      ].slice(0, 3);
+        `Wie funktioniert ${term}?`
+      ];
 
       const list = followups.querySelector("#followup-list");
       followupQuestions.forEach(q => {
@@ -1074,7 +1124,6 @@
       homeInput.value = "";
       resultsInput.value = "";
       syncClearButtons();
-      renderHistory();
     });
     document.getElementById("close-button").addEventListener("click", () => {
       runId++;
@@ -1082,9 +1131,6 @@
       sound.currentTime = 0;
       overlay.style.display = "none";
     });
-
-    // Init
-    renderHistory();
   </script>
 </body>
 </html>
